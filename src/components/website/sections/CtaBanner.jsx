@@ -31,8 +31,8 @@ export default function CtaBanner({ config = {} }) {
     >
       <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6 }}
           className="max-w-3xl mx-auto text-center"
         >

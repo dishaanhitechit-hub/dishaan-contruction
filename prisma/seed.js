@@ -183,7 +183,8 @@ const defaultProjects = [
     projectStatus: 'completed',
     featured: true,
     status: 'published',
-    sortOrder: 0
+    sortOrder: 0,
+    coverImage: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80'
   },
   {
     title: 'Riverside Heights Township',
@@ -194,7 +195,8 @@ const defaultProjects = [
     projectStatus: 'completed',
     featured: true,
     status: 'published',
-    sortOrder: 1
+    sortOrder: 1,
+    coverImage: 'https://images.unsplash.com/photo-1541888946425-d81bb19240f5?w=1200&q=80'
   },
   {
     title: 'Eastern Expressway Extension',
@@ -205,7 +207,8 @@ const defaultProjects = [
     projectStatus: 'completed',
     featured: true,
     status: 'published',
-    sortOrder: 2
+    sortOrder: 2,
+    coverImage: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1200&q=80'
   },
   {
     title: 'GreenTech Manufacturing Facility',
@@ -216,7 +219,8 @@ const defaultProjects = [
     projectStatus: 'completed',
     featured: false,
     status: 'published',
-    sortOrder: 3
+    sortOrder: 3,
+    coverImage: 'https://images.unsplash.com/photo-1517089596392-fb9a9033e05b?w=1200&q=80'
   },
   {
     title: 'Heritage Grand Hotel Restoration',
@@ -227,7 +231,8 @@ const defaultProjects = [
     projectStatus: 'completed',
     featured: false,
     status: 'published',
-    sortOrder: 4
+    sortOrder: 4,
+    coverImage: 'https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1200&q=80'
   },
   {
     title: 'Central Water Treatment Plant',
@@ -238,7 +243,8 @@ const defaultProjects = [
     projectStatus: 'in_progress',
     featured: false,
     status: 'published',
-    sortOrder: 5
+    sortOrder: 5,
+    coverImage: 'https://images.unsplash.com/photo-1581094288338-2314dddb7ece?w=1200&q=80'
   }
 ]
 

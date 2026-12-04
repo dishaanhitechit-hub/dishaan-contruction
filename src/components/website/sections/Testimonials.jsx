@@ -21,12 +21,11 @@ export default function Testimonials({ config = {}, testimonials = [] }) {
     <section ref={ref} className="py-[var(--section-spacing,96px)]" style={{ background: 'var(--color-surface, #F9FAFB)' }}>
       <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <div className="h-[3px] w-12 bg-[var(--color-accent,#D97706)] mb-6 mx-auto" />
           <h2 className="text-3xl lg:text-4xl font-bold" style={{
             fontFamily: 'var(--font-heading)',
             color: 'var(--color-heading-text, #111827)'
@@ -36,8 +35,8 @@ export default function Testimonials({ config = {}, testimonials = [] }) {
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6, delay: 0.2 }}
           className="max-w-3xl mx-auto text-center"
         >

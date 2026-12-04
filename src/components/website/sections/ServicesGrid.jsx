@@ -15,24 +15,25 @@ export default function ServicesGrid({ config = {}, services = [] }) {
 
   const { heading = 'What We Build', description = '' } = config
 
+  if (!services.length) return null
+
   return (
     <section ref={ref} className="py-[var(--section-spacing,96px)]" style={{ background: 'var(--color-surface, #F9FAFB)' }}>
       <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
+          initial={{ opacity: 0 }}
+          animate={inView ? { opacity: 1 } : {}}
           transition={{ duration: 0.6 }}
           className="max-w-2xl mb-14"
         >
-          <div className="h-[3px] w-12 bg-[var(--color-accent,#D97706)] mb-6" />
-          <h2 className="text-3xl lg:text-4xl font-bold mb-4" style={{
+          <h2 className="text-3xl lg:text-[2.5rem] font-bold mb-4" style={{
             fontFamily: 'var(--font-heading)',
             color: 'var(--color-heading-text, #111827)'
           }}>
             {heading}
           </h2>
           {description && (
-            <p className="text-base" style={{ color: 'var(--color-muted-text, #9CA3AF)' }}>
+            <p className="text-base leading-relaxed" style={{ color: 'var(--color-muted-text, #9CA3AF)' }}>
               {description}
             </p>
           )}
@@ -44,25 +45,25 @@ export default function ServicesGrid({ config = {}, services = [] }) {
             return (
               <motion.div
                 key={service.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={inView ? { opacity: 1, y: 0 } : {}}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
+                initial={{ opacity: 0 }}
+                animate={inView ? { opacity: 1 } : {}}
+                transition={{ duration: 0.4, delay: i * 0.06 }}
               >
                 <Link
                   href={`/services/${service.slug}`}
-                  className="block p-8 lg:p-10 bg-[var(--color-background,#fff)] hover:bg-[var(--color-surface,#F9FAFB)] transition-colors group h-full"
+                  className="block p-8 lg:p-10 bg-[var(--color-background,#fff)] transition-colors duration-300 group h-full hover:bg-[var(--color-surface,#F9FAFB)]"
                 >
-                  <Icon className="w-8 h-8 mb-6" style={{ color: 'var(--color-accent, #D97706)' }} />
-                  <h3 className="text-lg font-semibold mb-3 group-hover:text-[var(--color-accent)] transition-colors" style={{
+                  <Icon className="w-7 h-7 mb-5" style={{ color: 'var(--color-accent, #D97706)' }} />
+                  <h3 className="text-lg font-semibold mb-3 transition-colors duration-300 group-hover:text-[var(--color-accent)]" style={{
                     fontFamily: 'var(--font-heading)',
                     color: 'var(--color-heading-text, #111827)'
                   }}>
                     {service.title}
                   </h3>
-                  <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--color-muted-text, #9CA3AF)' }}>
+                  <p className="text-sm leading-relaxed mb-6 line-clamp-3" style={{ color: 'var(--color-muted-text, #9CA3AF)' }}>
                     {service.excerpt}
                   </p>
-                  <span className="inline-flex items-center gap-2 text-sm font-medium group-hover:gap-3 transition-all" style={{ color: 'var(--color-accent, #D97706)' }}>
+                  <span className="inline-flex items-center gap-2 text-sm font-medium transition-all duration-300 group-hover:gap-3" style={{ color: 'var(--color-accent, #D97706)' }}>
                     Learn more <ArrowRight className="w-4 h-4" />
                   </span>
                 </Link>

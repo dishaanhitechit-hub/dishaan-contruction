@@ -34,7 +34,7 @@ function SortableSection({ section, index, onUpdate, onRemove, onToggle }) {
           <GripVertical className="w-4 h-4" />
         </button>
         <div className="flex-1 min-w-0">
-          <span className="text-sm font-medium text-gray-900">{section.type.replace(/_/g, ' ')}</span>
+          <span className="text-sm font-medium text-gray-900">{PAGE_SECTION_TYPES.find(t => t.value === section.type)?.label || section.type.replace(/_/g, ' ')}</span>
           <span className="text-xs text-gray-400 ml-2">#{index + 1}</span>
         </div>
         <button onClick={() => onToggle(index)} className="p-1 text-gray-400 hover:text-gray-700">
@@ -54,37 +54,96 @@ function SortableSection({ section, index, onUpdate, onRemove, onToggle }) {
             <label className="block text-xs font-medium text-gray-500 mb-1">Section Type</label>
             <select value={section.type} onChange={e => onUpdate(index, 'type', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg">
               {PAGE_SECTION_TYPES.map(t => (
-                <option key={t} value={t}>{t.replace(/_/g, ' ')}</option>
+                <option key={t.value} value={t.value}>{t.label}</option>
               ))}
             </select>
           </div>
-          <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Heading</label>
-            <input type="text" value={configObj.heading || ''} onChange={e => updateConfig('heading', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Subheading</label>
-            <input type="text" value={configObj.subheading || ''} onChange={e => updateConfig('subheading', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" />
-          </div>
-          <div>
-            <label className="block text-xs font-medium text-gray-500 mb-1">Content / Description</label>
-            <textarea value={configObj.content || configObj.description || ''} onChange={e => updateConfig('content', e.target.value)} rows={3} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg resize-none" />
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Background Image</label>
-              <input type="text" value={configObj.backgroundImage || ''} onChange={e => updateConfig('backgroundImage', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="/uploads/images/..." />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-gray-500 mb-1">Background</label>
-              <select value={configObj.background || 'default'} onChange={e => updateConfig('background', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg">
-                <option value="default">Default</option>
-                <option value="dark">Dark</option>
-                <option value="accent">Accent</option>
-                <option value="light">Light</option>
-              </select>
-            </div>
-          </div>
+
+          {section.type === 'hero_video' ? (
+            <>
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1">Headline</label>
+                <input type="text" value={configObj.headline || ''} onChange={e => updateConfig('headline', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="Building Tomorrow's Infrastructure Today" />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1">Description</label>
+                <textarea value={configObj.description || ''} onChange={e => updateConfig('description', e.target.value)} rows={2} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg resize-none" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Video URL</label>
+                  <input type="text" value={configObj.videoUrl || ''} onChange={e => updateConfig('videoUrl', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="/uploads/videos/hero.mp4" />
+                  <p className="text-[10px] text-gray-400 mt-1">Upload via Media, then paste path. Leave empty for default.</p>
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Poster Image</label>
+                  <input type="text" value={configObj.posterImage || ''} onChange={e => updateConfig('posterImage', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="/uploads/images/hero-poster.jpg" />
+                  <p className="text-[10px] text-gray-400 mt-1">Shown while video loads or on reduced motion.</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Primary CTA Text</label>
+                  <input type="text" value={configObj.primaryCta?.text || ''} onChange={e => updateConfig('primaryCta', { ...configObj.primaryCta, text: e.target.value, href: configObj.primaryCta?.href || '/projects' })} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="Explore Our Projects" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Primary CTA Link</label>
+                  <input type="text" value={configObj.primaryCta?.href || ''} onChange={e => updateConfig('primaryCta', { ...configObj.primaryCta, text: configObj.primaryCta?.text || 'Explore Our Projects', href: e.target.value })} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="/projects" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Secondary CTA Text</label>
+                  <input type="text" value={configObj.secondaryCta?.text || ''} onChange={e => updateConfig('secondaryCta', { ...configObj.secondaryCta, text: e.target.value, href: configObj.secondaryCta?.href || '/about' })} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="About Our Company" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Secondary CTA Link</label>
+                  <input type="text" value={configObj.secondaryCta?.href || ''} onChange={e => updateConfig('secondaryCta', { ...configObj.secondaryCta, text: configObj.secondaryCta?.text || 'About Our Company', href: e.target.value })} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="/about" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Overlay Opacity</label>
+                  <input type="number" min="0" max="1" step="0.1" value={configObj.overlayOpacity ?? 0.5} onChange={e => updateConfig('overlayOpacity', parseFloat(e.target.value))} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Hero Height</label>
+                  <input type="text" value={configObj.heroHeight || '92vh'} onChange={e => updateConfig('heroHeight', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="92vh" />
+                </div>
+              </div>
+            </>
+          ) : (
+            <>
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1">Heading</label>
+                <input type="text" value={configObj.heading || ''} onChange={e => updateConfig('heading', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1">Subheading</label>
+                <input type="text" value={configObj.subheading || ''} onChange={e => updateConfig('subheading', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" />
+              </div>
+              <div>
+                <label className="block text-xs font-medium text-gray-500 mb-1">Content / Description</label>
+                <textarea value={configObj.content || configObj.description || ''} onChange={e => updateConfig('content', e.target.value)} rows={3} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg resize-none" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Background Image</label>
+                  <input type="text" value={configObj.backgroundImage || ''} onChange={e => updateConfig('backgroundImage', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg" placeholder="/uploads/images/..." />
+                </div>
+                <div>
+                  <label className="block text-xs font-medium text-gray-500 mb-1">Background</label>
+                  <select value={configObj.background || 'default'} onChange={e => updateConfig('background', e.target.value)} className="w-full px-3 py-2 text-sm border border-gray-200 rounded-lg">
+                    <option value="default">Default</option>
+                    <option value="dark">Dark</option>
+                    <option value="accent">Accent</option>
+                    <option value="light">Light</option>
+                  </select>
+                </div>
+              </div>
+            </>
+          )}
+
           <div>
             <label className="block text-xs font-medium text-gray-500 mb-1">Full Config JSON</label>
             <textarea
@@ -240,8 +299,8 @@ export default function PageBuilder() {
           <DialogHeader><DialogTitle>Add Section</DialogTitle></DialogHeader>
           <div className="grid grid-cols-2 gap-2 max-h-80 overflow-y-auto">
             {PAGE_SECTION_TYPES.map(type => (
-              <button key={type} onClick={() => addSection(type)} className="text-left p-3 rounded-lg border border-gray-200 hover:border-gray-400 hover:bg-gray-50 transition-colors">
-                <span className="text-sm font-medium text-gray-900 block">{type.replace(/_/g, ' ')}</span>
+              <button key={type.value} onClick={() => addSection(type.value)} className="text-left p-3 rounded-lg border border-gray-200 hover:border-gray-400 hover:bg-gray-50 transition-colors">
+                <span className="text-sm font-medium text-gray-900 block">{type.label}</span>
               </button>
             ))}
           </div>

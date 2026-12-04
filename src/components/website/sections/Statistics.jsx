@@ -42,19 +42,21 @@ export default function Statistics({ config = {} }) {
 
   const isDark = background === 'dark'
 
+  if (!stats.length) return null
+
   return (
     <section
       ref={ref}
-      className={`py-[var(--section-spacing,96px)] ${isDark ? 'bg-[var(--color-primary,#2D2D2D)]' : ''}`}
+      className={`py-20 lg:py-24 ${isDark ? 'bg-[var(--color-primary,#2D2D2D)]' : ''}`}
       style={!isDark ? { background: 'var(--color-surface, #F9FAFB)' } : {}}
     >
       <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
         {heading && (
           <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
+            initial={{ opacity: 0 }}
+            animate={inView ? { opacity: 1 } : {}}
             transition={{ duration: 0.6 }}
-            className={`text-3xl lg:text-4xl font-bold text-center mb-16 ${isDark ? 'text-white' : ''}`}
+            className={`text-2xl lg:text-3xl font-bold text-center mb-16 ${isDark ? 'text-white' : ''}`}
             style={{
               fontFamily: 'var(--font-heading)',
               ...(!isDark ? { color: 'var(--color-heading-text)' } : {})
@@ -68,18 +70,19 @@ export default function Statistics({ config = {} }) {
           {stats.map((stat, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.15 }}
-              className="text-center"
+              initial={{ opacity: 0 }}
+              animate={inView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.5, delay: i * 0.1 }}
+              className={`text-center ${i > 0 ? 'lg:border-l' : ''}`}
+              style={{ borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'var(--color-border, #E5E7EB)' }}
             >
-              <div className={`text-4xl lg:text-5xl font-bold mb-3 ${isDark ? 'text-white' : ''}`} style={{
+              <div className={`text-4xl lg:text-5xl font-bold mb-2 tabular-nums ${isDark ? 'text-white' : ''}`} style={{
                 fontFamily: 'var(--font-heading)',
                 ...(!isDark ? { color: 'var(--color-accent, #D97706)' } : {})
               }}>
                 <AnimatedNumber value={stat.value} inView={inView} />
               </div>
-              <div className={`text-sm tracking-wide ${isDark ? 'text-white/60' : ''}`} style={{
+              <div className={`text-sm ${isDark ? 'text-white/50' : ''}`} style={{
                 ...(!isDark ? { color: 'var(--color-muted-text)' } : {})
               }}>
                 {stat.label}

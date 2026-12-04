@@ -30,7 +30,7 @@ export default function Footer({ settings = {}, footerConfig = null }) {
           {/* Company Info */}
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 bg-[var(--color-accent,#D97706)] flex items-center justify-center text-white font-bold text-lg" style={{ borderRadius: 'var(--radius-base, 4px)' }}>
+              <div className="w-10 h-10 bg-[var(--color-accent,#D97706)] flex items-center justify-center text-white font-bold text-lg" style={{ borderRadius: 'var(--radius-base, 2px)' }}>
                 {companyName.charAt(0)}
               </div>
               <div>

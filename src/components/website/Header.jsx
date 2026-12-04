@@ -39,7 +39,7 @@ export default function Header({ navItems = [], settings = {} }) {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 bg-[var(--color-accent,#D97706)] flex items-center justify-center text-white font-bold text-lg" style={{ borderRadius: 'var(--radius-base, 4px)' }}>
+            <div className="w-10 h-10 bg-[var(--color-accent,#D97706)] flex items-center justify-center text-white font-bold text-lg" style={{ borderRadius: 'var(--radius-base, 2px)' }}>
               {companyName.charAt(0)}
             </div>
             <div className="text-white">
