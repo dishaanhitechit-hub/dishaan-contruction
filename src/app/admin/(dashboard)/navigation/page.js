@@ -69,20 +69,20 @@ export default function NavigationAdmin() {
     setSaving(false)
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-gray-400" /></div>
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>
 
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Navigation</h1>
-          <p className="text-sm text-gray-500 mt-1">Manage header navigation links</p>
+          <h1 className="text-lg font-semibold text-slate-800">Navigation</h1>
+          <p className="text-[13px] text-slate-500 mt-0.5">Manage header navigation links</p>
         </div>
         <div className="flex items-center gap-3">
-          <button onClick={addItem} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-gray-200 rounded-lg hover:bg-gray-50">
+          <button onClick={addItem} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-gray-200 rounded-lg hover:bg-slate-50/50 transition-colors">
             <Plus className="w-4 h-4" /> Add Link
           </button>
-          <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 disabled:opacity-50">
+          <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save
           </button>
@@ -91,13 +91,13 @@ export default function NavigationAdmin() {
 
       <div className="bg-white rounded-lg border border-gray-200">
         {items.length === 0 ? (
-          <div className="text-center py-16 text-sm text-gray-400">
+          <div className="text-center py-16 text-[13px] text-slate-400">
             No navigation items. Click &ldquo;Add Link&rdquo; to get started.
           </div>
         ) : (
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-slate-100">
             {items.map((item, index) => (
-              <div key={item.id} className="flex items-center gap-3 px-4 py-3">
+              <div key={item.id} className="flex items-center gap-3 px-4 py-2.5">
                 <div className="flex flex-col gap-0.5 shrink-0">
                   <button onClick={() => moveItem(index, -1)} disabled={index === 0} className="p-0.5 text-gray-300 hover:text-gray-600 disabled:opacity-30">
                     <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" /></svg>
@@ -123,11 +123,11 @@ export default function NavigationAdmin() {
                     className="px-3 py-2 text-sm border border-gray-200 rounded-lg"
                   />
                   <div className="flex items-center gap-4">
-                    <label className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <label className="flex items-center gap-1.5 text-[11px] text-slate-500">
                       <input type="checkbox" checked={item.isExternal} onChange={e => updateItem(index, 'isExternal', e.target.checked)} className="rounded" />
                       <ExternalLink className="w-3 h-3" /> External
                     </label>
-                    <label className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <label className="flex items-center gap-1.5 text-[11px] text-slate-500">
                       <input type="checkbox" checked={item.isVisible} onChange={e => updateItem(index, 'isVisible', e.target.checked)} className="rounded" />
                       Visible
                     </label>
@@ -144,10 +144,10 @@ export default function NavigationAdmin() {
       </div>
 
       <div className="mt-4 p-4 bg-gray-50 rounded-lg border border-gray-200">
-        <h3 className="text-xs font-medium text-gray-500 mb-2">Preview</h3>
+        <h3 className="text-xs font-medium text-slate-500 mb-2">Preview</h3>
         <div className="flex items-center gap-6">
           {items.filter(i => i.isVisible).map((item, i) => (
-            <span key={i} className="text-sm text-gray-700">
+            <span key={i} className="text-[13px] text-slate-700">
               {item.label || '(untitled)'}
               {item.isExternal && <ExternalLink className="inline w-3 h-3 ml-1 text-gray-400" />}
             </span>

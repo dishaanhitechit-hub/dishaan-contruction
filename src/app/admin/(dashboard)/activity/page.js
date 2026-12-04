@@ -5,7 +5,7 @@ import { Loader2, ChevronLeft, ChevronRight } from 'lucide-react'
 import { format } from 'date-fns'
 
 const actionColors = {
-  create: 'bg-green-100 text-green-700',
+  create: 'bg-emerald-50 text-emerald-700',
   update: 'bg-blue-100 text-blue-700',
   delete: 'bg-red-100 text-red-700',
   login: 'bg-amber-100 text-amber-700'
@@ -28,49 +28,49 @@ export default function ActivityAdmin() {
   return (
     <div>
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900">Activity Log</h1>
-        <p className="text-sm text-gray-500 mt-1">{data.total} total events</p>
+        <h1 className="text-lg font-semibold text-slate-800">Activity Log</h1>
+        <p className="text-[13px] text-slate-500 mt-0.5">{data.total} total events</p>
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-white border border-slate-200/80 overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-gray-400" /></div>
+          <div className="flex items-center justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>
         ) : data.logs.length === 0 ? (
-          <div className="text-center py-20 text-sm text-gray-400">No activity recorded yet</div>
+          <div className="text-center py-20 text-[13px] text-slate-400">No activity recorded yet</div>
         ) : (
           <>
             <table className="w-full">
               <thead>
-                <tr className="border-b bg-gray-50">
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">User</th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Action</th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden md:table-cell">Entity</th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden lg:table-cell">Details</th>
-                  <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Time</th>
+                <tr className="border-b border-slate-200">
+                  <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">User</th>
+                  <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Action</th>
+                  <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden md:table-cell">Entity</th>
+                  <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden lg:table-cell">Details</th>
+                  <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Time</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-gray-100">
+              <tbody className="divide-y divide-slate-100">
                 {data.logs.map(log => (
-                  <tr key={log.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3">
-                      <div className="text-sm font-medium text-gray-900">{log.user?.name || 'System'}</div>
+                  <tr key={log.id} className="hover:bg-slate-50/50 transition-colors">
+                    <td className="px-4 py-2.5">
+                      <div className="text-[13px] font-medium text-slate-800">{log.user?.name || 'System'}</div>
                     </td>
-                    <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${actionColors[log.action] || 'bg-gray-100 text-gray-600'}`}>
+                    <td className="px-4 py-2.5">
+                      <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded-sm ${actionColors[log.action] || 'bg-slate-100 text-slate-500'}`}>
                         {log.action}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-500 hidden md:table-cell">{log.entity}</td>
-                    <td className="px-4 py-3 text-sm text-gray-500 hidden lg:table-cell max-w-xs truncate">{log.details || '—'}</td>
-                    <td className="px-4 py-3 text-xs text-gray-400">{format(new Date(log.createdAt), 'MMM d, h:mm a')}</td>
+                    <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden md:table-cell">{log.entity}</td>
+                    <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden lg:table-cell max-w-xs truncate">{log.details || '—'}</td>
+                    <td className="px-4 py-2.5 text-[11px] text-slate-400">{format(new Date(log.createdAt), 'MMM d, h:mm a')}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
 
             {data.pages > 1 && (
-              <div className="flex items-center justify-between px-4 py-3 border-t bg-gray-50">
-                <span className="text-xs text-gray-500">Page {data.page} of {data.pages}</span>
+              <div className="flex items-center justify-between px-4 py-2.5 border-t bg-gray-50">
+                <span className="text-[11px] text-slate-500">Page {data.page} of {data.pages}</span>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setPage(p => Math.max(1, p - 1))} disabled={page === 1} className="p-1 text-gray-400 hover:text-gray-700 disabled:opacity-30">
                     <ChevronLeft className="w-4 h-4" />

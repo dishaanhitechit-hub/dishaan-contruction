@@ -51,58 +51,58 @@ export default function UsersAdmin() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Admin Users</h1>
-          <p className="text-sm text-gray-500 mt-1">Manage admin accounts and roles</p>
+          <h1 className="text-lg font-semibold text-slate-800">Admin Users</h1>
+          <p className="text-[13px] text-slate-500 mt-0.5">Manage admin accounts and roles</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
           <Plus className="w-4 h-4" /> Add User
         </button>
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-white border border-slate-200/80 overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-gray-400" /></div>
+          <div className="flex items-center justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>
         ) : users.length === 0 ? (
-          <div className="text-center py-20 text-sm text-gray-400">No users found (requires super admin access)</div>
+          <div className="text-center py-20 text-[13px] text-slate-400">No users found (requires super admin access)</div>
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b bg-gray-50">
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">User</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Role</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden md:table-cell">Status</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden lg:table-cell">Last Login</th>
-                <th className="text-right text-xs font-medium text-gray-500 uppercase px-4 py-3">Actions</th>
+              <tr className="border-b border-slate-200">
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">User</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Role</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden md:table-cell">Status</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden lg:table-cell">Last Login</th>
+                <th className="text-right text-[11px] font-medium text-slate-500 px-4 py-2.5">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {users.map(user => {
                 const role = roleLabels[user.role] || roleLabels.viewer
                 return (
-                  <tr key={user.id} className="hover:bg-gray-50">
-                    <td className="px-4 py-3">
-                      <div className="text-sm font-medium text-gray-900">{user.name}</div>
-                      <div className="text-xs text-gray-400">{user.email}</div>
+                  <tr key={user.id} className="hover:bg-slate-50/50 transition-colors">
+                    <td className="px-4 py-2.5">
+                      <div className="text-[13px] font-medium text-slate-800">{user.name}</div>
+                      <div className="text-[11px] text-slate-400">{user.email}</div>
                     </td>
-                    <td className="px-4 py-3">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${role.color}`}>{role.label}</span>
+                    <td className="px-4 py-2.5">
+                      <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded-sm ${role.color}`}>{role.label}</span>
                     </td>
-                    <td className="px-4 py-3 hidden md:table-cell">
-                      <span className={`px-2 py-0.5 text-xs rounded-full ${user.isActive ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
+                    <td className="px-4 py-2.5 hidden md:table-cell">
+                      <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded-sm ${user.isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-500'}`}>
                         {user.isActive ? 'Active' : 'Inactive'}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-sm text-gray-500 hidden lg:table-cell">
+                    <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden lg:table-cell">
                       {user.lastLoginAt ? format(new Date(user.lastLoginAt), 'MMM d, yyyy h:mm a') : 'Never'}
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-2.5">
                       <div className="flex items-center justify-end gap-1">
-                        <button onClick={() => toggleActive(user)} className="p-1.5 text-gray-400 hover:text-gray-700" title={user.isActive ? 'Deactivate' : 'Activate'}>
+                        <button onClick={() => toggleActive(user)} className="p-1.5 text-slate-400 hover:text-blue-600 transition-colors" title={user.isActive ? 'Deactivate' : 'Activate'}>
                           {user.isActive ? <ShieldCheck className="w-4 h-4" /> : <Shield className="w-4 h-4" />}
                         </button>
-                        <button onClick={() => { setEditing(user); setDialogOpen(true) }} className="p-1.5 text-gray-400 hover:text-gray-700"><Pencil className="w-4 h-4" /></button>
+                        <button onClick={() => { setEditing(user); setDialogOpen(true) }} className="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><Pencil className="w-4 h-4" /></button>
                         <AlertDialog>
-                          <AlertDialogTrigger asChild><button className="p-1.5 text-gray-400 hover:text-red-600"><Trash2 className="w-4 h-4" /></button></AlertDialogTrigger>
+                          <AlertDialogTrigger className="p-1.5 text-slate-400 hover:text-red-600 transition-colors"><Trash2 className="w-4 h-4" /></AlertDialogTrigger>
                           <AlertDialogContent>
                             <AlertDialogHeader><AlertDialogTitle>Delete User</AlertDialogTitle><AlertDialogDescription>This will permanently delete the admin account for {user.name}.</AlertDialogDescription></AlertDialogHeader>
                             <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => handleDelete(user.id)} className="bg-red-600 hover:bg-red-700">Delete</AlertDialogAction></AlertDialogFooter>
@@ -148,32 +148,32 @@ function UserForm({ user, onSuccess }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Full Name</label>
-        <input {...register('name')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
-        {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Full Name</label>
+        <input {...register('name')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+        {errors.name && <p className="text-[11px] text-red-500 mt-1">{errors.name.message}</p>}
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-        <input {...register('email')} type="email" className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
-        {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Email</label>
+        <input {...register('email')} type="email" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+        {errors.email && <p className="text-[11px] text-red-500 mt-1">{errors.email.message}</p>}
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">
           Password {user && <span className="text-gray-400 font-normal">(leave blank to keep current)</span>}
         </label>
-        <input {...register('password')} type="password" className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
-        {errors.password && <p className="text-xs text-red-500 mt-1">{errors.password.message}</p>}
+        <input {...register('password')} type="password" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+        {errors.password && <p className="text-[11px] text-red-500 mt-1">{errors.password.message}</p>}
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Role</label>
-        <select {...register('role')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg">
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Role</label>
+        <select {...register('role')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none">
           <option value="super_admin">Super Admin</option>
           <option value="content_admin">Content Admin</option>
           <option value="viewer">Viewer</option>
         </select>
       </div>
-      <div className="flex justify-end pt-4 border-t">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-6 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 disabled:opacity-50">
+      <div className="flex justify-end pt-4 border-t border-slate-100">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {user ? 'Update' : 'Create User'}
         </button>

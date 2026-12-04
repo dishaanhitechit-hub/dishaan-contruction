@@ -5,24 +5,24 @@ const prisma = new PrismaClient()
 
 const themePresets = [
   {
-    name: 'Industrial Charcoal',
+    name: 'Infrastructure Amber',
     isPreset: true,
     isActive: true,
     config: JSON.stringify({
       colors: {
-        primary: '#2D2D2D', secondary: '#6B7280', accent: '#D97706',
-        background: '#FFFFFF', surface: '#F9FAFB', headingText: '#111827',
-        bodyText: '#374151', mutedText: '#9CA3AF', border: '#E5E7EB',
-        headerBg: 'rgba(17,17,17,0.9)', footerBg: '#111827',
-        buttonBg: '#2D2D2D', buttonText: '#FFFFFF'
+        primary: '#022C42', secondary: '#6B7280', accent: '#ED8B00',
+        background: '#FFFFFF', surface: '#F5F5F5', headingText: '#212529',
+        bodyText: '#212529', mutedText: '#6B7280', border: '#E5E7EB',
+        headerBg: 'rgba(2,44,66,0.95)', footerBg: '#022C42',
+        buttonBg: '#ED8B00', buttonText: '#FFFFFF'
       },
       typography: {
-        headingFont: 'Inter', bodyFont: 'Inter', navFont: 'Inter',
-        baseFontSize: '16px', headingWeight: '700', bodyWeight: '400'
+        headingFont: 'Host Grotesk', bodyFont: 'Manrope', navFont: 'Manrope',
+        baseFontSize: '16px', headingWeight: '500', bodyWeight: '400'
       },
       design: {
         borderRadius: '4px', buttonRadius: '4px', containerWidth: '1280px',
-        sectionSpacing: '96px', animationIntensity: 'medium',
+        sectionSpacing: '100px', animationIntensity: 'medium',
         headerStyle: 'transparent', footerStyle: 'dark'
       }
     })
@@ -353,24 +353,9 @@ const homepageSections = [
     })
   },
   {
-    type: 'statistics',
-    title: 'Company Statistics',
-    sortOrder: 2,
-    config: JSON.stringify({
-      heading: 'Our Impact in Numbers',
-      stats: [
-        { value: '200+', label: 'Projects Delivered' },
-        { value: '15+', label: 'Years Experience' },
-        { value: '50M+', label: 'Sq Ft Constructed' },
-        { value: '500+', label: 'Team Members' }
-      ],
-      background: 'dark'
-    })
-  },
-  {
     type: 'services_grid',
     title: 'Core Services',
-    sortOrder: 3,
+    sortOrder: 2,
     config: JSON.stringify({
       heading: 'What We Build',
       description: 'Comprehensive construction and infrastructure solutions tailored to meet the demands of modern development.',
@@ -381,7 +366,7 @@ const homepageSections = [
   {
     type: 'project_showcase',
     title: 'Featured Projects',
-    sortOrder: 4,
+    sortOrder: 3,
     config: JSON.stringify({
       heading: 'Featured Work',
       description: 'A selection of our most significant construction and infrastructure projects.',
@@ -392,7 +377,7 @@ const homepageSections = [
   {
     type: 'split_image_text',
     title: 'Why Choose Us',
-    sortOrder: 5,
+    sortOrder: 4,
     config: JSON.stringify({
       heading: 'Why Clients Choose Dishaan',
       content: 'We combine deep engineering expertise with modern project management practices to deliver results that exceed expectations. Our commitment to safety, quality, and sustainability sets us apart in every project we undertake.',
@@ -409,6 +394,15 @@ const homepageSections = [
     })
   },
   {
+    type: 'india_map',
+    title: 'Operational Presence',
+    sortOrder: 5,
+    config: JSON.stringify({
+      heading: 'Our Operational Presence',
+      description: 'We operate across India, delivering infrastructure projects that drive regional development and connectivity.'
+    })
+  },
+  {
     type: 'testimonials',
     title: 'Testimonials',
     sortOrder: 6,
@@ -421,7 +415,7 @@ const homepageSections = [
   {
     type: 'cta_banner',
     title: 'Contact CTA',
-    sortOrder: 7,
+    sortOrder: 8,
     config: JSON.stringify({
       heading: 'Ready to Start Your Next Project?',
       description: 'Get in touch with our team to discuss how we can bring your construction vision to life.',

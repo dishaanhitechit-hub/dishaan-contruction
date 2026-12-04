@@ -1,41 +1,43 @@
 'use client'
 
-import { motion, useInView } from 'framer-motion'
-import { useRef } from 'react'
+import { motion, viewport, fadeIn, fadeUp, staggerContainerFast } from '@/lib/motion'
 
 export default function ClientLogos({ config = {}, clients = [] }) {
-  const ref = useRef(null)
-  const inView = useInView(ref, { once: true, margin: '-80px' })
-
   const { heading = 'Trusted By' } = config
 
   if (!clients.length) return null
 
   return (
-    <section ref={ref} className="py-16" style={{ background: 'var(--color-background)' }}>
+    <section className="py-16 overflow-hidden" style={{ background: 'var(--color-background)' }}>
       <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
         {heading && (
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={inView ? { opacity: 1 } : {}}
-            className="text-center text-sm uppercase tracking-widest mb-10"
+            className="text-center text-xs font-medium tracking-[0.15em] uppercase mb-10"
             style={{ color: 'var(--color-muted-text)' }}
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
           >
             {heading}
           </motion.p>
         )}
-        <div className="flex flex-wrap items-center justify-center gap-10 lg:gap-16">
+        <motion.div
+          className="flex flex-wrap items-center justify-center gap-10 lg:gap-16"
+          variants={staggerContainerFast}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+        >
           {clients.map((client, i) => (
             <motion.div
               key={client.id}
-              initial={{ opacity: 0 }}
-              animate={inView ? { opacity: 0.5 } : {}}
-              whileHover={{ opacity: 1 }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              className="h-10 transition-opacity"
+              variants={fadeIn}
+              custom={i}
+              className="h-10 opacity-40 hover:opacity-100 transition-opacity duration-300"
             >
               {client.logo ? (
-                <img src={client.logo} alt={client.name} className="h-full w-auto object-contain grayscale hover:grayscale-0 transition-all" />
+                <img src={client.logo} alt={client.name} className="h-full w-auto object-contain grayscale hover:grayscale-0 transition-all duration-300" />
               ) : (
                 <div className="h-full px-4 flex items-center text-sm font-medium" style={{ color: 'var(--color-muted-text)' }}>
                   {client.name}
@@ -43,7 +45,7 @@ export default function ClientLogos({ config = {}, clients = [] }) {
               )}
             </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   )

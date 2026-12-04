@@ -1,4 +1,6 @@
 import prisma from '@/lib/db'
+import PageHero from '@/components/website/PageHero'
+import AnimatedSection, { AnimatedItem } from '@/components/website/AnimatedSection'
 
 export const metadata = {
   title: 'Our Clients | Dishaan Infrastructure',
@@ -13,70 +15,68 @@ export default async function ClientsPage() {
 
   return (
     <>
-      <section className="relative pt-32 pb-20 bg-[var(--color-primary,#2D2D2D)]">
-        <div className="relative mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
-          <div className="h-[3px] w-12 bg-[var(--color-accent,#D97706)] mb-6" />
-          <h1 className="text-4xl lg:text-5xl font-bold text-white mb-4" style={{ fontFamily: 'var(--font-heading)' }}>
-            Our Clients
-          </h1>
-          <p className="text-lg text-white/60 max-w-2xl">
-            Trusted by leading organizations across industries.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Our Clients"
+        description="Trusted by leading organizations across industries."
+      />
 
-      {/* Client Logos */}
       {clients.length > 0 && (
-        <section className="py-[var(--section-spacing,96px)]" style={{ background: 'var(--color-background)' }}>
+        <section className="py-[var(--section-spacing,100px)]" style={{ background: 'var(--color-background)' }}>
           <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
-              {clients.map(client => (
-                <div key={client.id} className="flex flex-col items-center p-6 border text-center" style={{ borderColor: 'var(--color-border)', borderRadius: 'var(--radius-base)' }}>
-                  {client.logo ? (
-                    <img src={client.logo} alt={client.name} className="h-16 w-auto object-contain mb-4" />
-                  ) : (
-                    <div className="h-16 w-16 mb-4 flex items-center justify-center text-2xl font-bold" style={{ background: 'var(--color-surface)', borderRadius: 'var(--radius-base)', color: 'var(--color-accent)' }}>
-                      {client.name.charAt(0)}
-                    </div>
-                  )}
-                  <h3 className="text-sm font-semibold" style={{ color: 'var(--color-heading-text)' }}>{client.name}</h3>
-                  {client.description && (
-                    <p className="text-xs mt-1" style={{ color: 'var(--color-muted-text)' }}>{client.description}</p>
-                  )}
-                </div>
+            <AnimatedSection variant="staggerContainerFast" className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+              {clients.map((client, i) => (
+                <AnimatedItem key={client.id} variant="scaleUp" custom={i}>
+                  <div className="flex flex-col items-center p-6 border text-center" style={{ borderColor: 'var(--color-border, #E5E7EB)', borderRadius: 'var(--radius-base, 4px)' }}>
+                    {client.logo ? (
+                      <img src={client.logo} alt={client.name} className="h-16 w-auto object-contain mb-4" />
+                    ) : (
+                      <div className="h-16 w-16 mb-4 flex items-center justify-center text-2xl font-medium" style={{ background: 'var(--color-surface, #F5F5F5)', borderRadius: 'var(--radius-base, 4px)', color: 'var(--color-accent, #ED8B00)' }}>
+                        {client.name.charAt(0)}
+                      </div>
+                    )}
+                    <h3 className="text-sm font-medium" style={{ color: 'var(--color-heading-text, #212529)' }}>{client.name}</h3>
+                    {client.description && (
+                      <p className="text-xs mt-1" style={{ color: 'var(--color-muted-text, #6B7280)' }}>{client.description}</p>
+                    )}
+                  </div>
+                </AnimatedItem>
               ))}
-            </div>
+            </AnimatedSection>
           </div>
         </section>
       )}
 
-      {/* Testimonials */}
       {testimonials.length > 0 && (
-        <section className="py-[var(--section-spacing,96px)]" style={{ background: 'var(--color-surface)' }}>
+        <section className="py-[var(--section-spacing,100px)]" style={{ background: 'var(--color-surface, #F5F5F5)' }}>
           <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
-            <div className="max-w-2xl mb-14">
-              <div className="h-[3px] w-12 bg-[var(--color-accent,#D97706)] mb-6" />
-              <h2 className="text-3xl font-bold" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-heading-text)' }}>
+            <AnimatedSection variant="blurIn" className="max-w-2xl mb-14">
+              <h2 className="text-3xl lg:text-[2.5rem] leading-tight" style={{
+                fontFamily: 'var(--font-heading)',
+                fontWeight: 'var(--font-weight-heading, 500)',
+                color: 'var(--color-heading-text, #212529)'
+              }}>
                 Client Testimonials
               </h2>
-            </div>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {testimonials.map(t => (
-                <div key={t.id} className="p-6 border" style={{ borderColor: 'var(--color-border)', borderRadius: 'var(--radius-base)', background: 'var(--color-background)' }}>
-                  <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--color-body-text)' }}>
-                    &ldquo;{t.content}&rdquo;
-                  </p>
-                  <div>
-                    <div className="text-sm font-semibold" style={{ color: 'var(--color-heading-text)' }}>{t.author}</div>
-                    {(t.role || t.company) && (
-                      <div className="text-xs mt-0.5" style={{ color: 'var(--color-muted-text)' }}>
-                        {[t.role, t.company].filter(Boolean).join(', ')}
-                      </div>
-                    )}
+            </AnimatedSection>
+            <AnimatedSection variant="staggerContainer" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {testimonials.map((t, i) => (
+                <AnimatedItem key={t.id} variant="fadeUp" custom={i}>
+                  <div className="p-6 border h-full" style={{ borderColor: 'var(--color-border, #E5E7EB)', borderRadius: 'var(--radius-base, 4px)', background: 'var(--color-background)' }}>
+                    <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--color-body-text, #212529)', fontFamily: 'var(--font-body)' }}>
+                      &ldquo;{t.content}&rdquo;
+                    </p>
+                    <div>
+                      <div className="text-sm font-medium" style={{ color: 'var(--color-heading-text)', fontFamily: 'var(--font-heading)' }}>{t.author}</div>
+                      {(t.role || t.company) && (
+                        <div className="text-xs mt-0.5" style={{ color: 'var(--color-muted-text, #6B7280)' }}>
+                          {[t.role, t.company].filter(Boolean).join(', ')}
+                        </div>
+                      )}
+                    </div>
                   </div>
-                </div>
+                </AnimatedItem>
               ))}
-            </div>
+            </AnimatedSection>
           </div>
         </section>
       )}
@@ -84,7 +84,7 @@ export default async function ClientsPage() {
       {clients.length === 0 && testimonials.length === 0 && (
         <section className="py-20" style={{ background: 'var(--color-background)' }}>
           <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8 text-center">
-            <p style={{ color: 'var(--color-muted-text)' }}>Client information is being updated. Please check back soon.</p>
+            <p style={{ color: 'var(--color-muted-text, #6B7280)' }}>Client information is being updated. Please check back soon.</p>
           </div>
         </section>
       )}

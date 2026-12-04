@@ -1,35 +1,35 @@
 export const themePresets = [
   {
-    name: 'Industrial Charcoal',
+    name: 'Infrastructure Amber',
     config: {
       colors: {
-        primary: '#2D2D2D',
+        primary: '#022C42',
         secondary: '#6B7280',
-        accent: '#D97706',
+        accent: '#ED8B00',
         background: '#FFFFFF',
-        surface: '#F9FAFB',
-        headingText: '#111827',
-        bodyText: '#374151',
-        mutedText: '#9CA3AF',
+        surface: '#F5F5F5',
+        headingText: '#212529',
+        bodyText: '#212529',
+        mutedText: '#6B7280',
         border: '#E5E7EB',
-        headerBg: 'rgba(17,17,17,0.9)',
-        footerBg: '#111827',
-        buttonBg: '#2D2D2D',
+        headerBg: 'rgba(2,44,66,0.95)',
+        footerBg: '#022C42',
+        buttonBg: '#ED8B00',
         buttonText: '#FFFFFF'
       },
       typography: {
-        headingFont: 'Inter',
-        bodyFont: 'Inter',
-        navFont: 'Inter',
+        headingFont: 'Host Grotesk',
+        bodyFont: 'Manrope',
+        navFont: 'Manrope',
         baseFontSize: '16px',
-        headingWeight: '700',
+        headingWeight: '500',
         bodyWeight: '400'
       },
       design: {
         borderRadius: '4px',
         buttonRadius: '4px',
         containerWidth: '1280px',
-        sectionSpacing: '96px',
+        sectionSpacing: '100px',
         animationIntensity: 'medium',
         headerStyle: 'transparent',
         footerStyle: 'dark'

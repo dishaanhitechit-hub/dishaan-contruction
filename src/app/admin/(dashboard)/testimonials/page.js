@@ -34,40 +34,40 @@ export default function TestimonialsAdmin() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Testimonials</h1>
-          <p className="text-sm text-gray-500 mt-1">Manage client testimonials and reviews</p>
+          <h1 className="text-lg font-semibold text-slate-800">Testimonials</h1>
+          <p className="text-[13px] text-slate-500 mt-0.5">Manage client testimonials and reviews</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
           <Plus className="w-4 h-4" /> Add Testimonial
         </button>
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-white border border-slate-200/80 overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-gray-400" /></div>
+          <div className="flex items-center justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>
         ) : testimonials.length === 0 ? (
-          <div className="text-center py-20 text-sm text-gray-400">No testimonials yet</div>
+          <div className="text-center py-20 text-[13px] text-slate-400">No testimonials yet</div>
         ) : (
-          <div className="divide-y divide-gray-100">
+          <div className="divide-y divide-slate-100">
             {testimonials.map(t => (
-              <div key={t.id} className="p-4 hover:bg-gray-50 flex items-start justify-between gap-4">
+              <div key={t.id} className="p-4 hover:bg-slate-50/50 transition-colors flex items-start justify-between gap-4">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-sm font-medium text-gray-900">{t.authorName}</span>
-                    {t.authorTitle && <span className="text-xs text-gray-400">— {t.authorTitle}</span>}
+                    <span className="text-[13px] font-medium text-slate-800">{t.authorName}</span>
+                    {t.authorTitle && <span className="text-[11px] text-slate-400">— {t.authorTitle}</span>}
                   </div>
                   <div className="flex items-center gap-1 mb-2">
                     {Array.from({ length: t.rating || 5 }).map((_, i) => (
                       <Star key={i} className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
                     ))}
                   </div>
-                  <p className="text-sm text-gray-600 line-clamp-2">&ldquo;{t.content}&rdquo;</p>
-                  {t.client && <p className="text-xs text-gray-400 mt-1">{t.client.name}</p>}
+                  <p className="text-[13px] text-slate-600 line-clamp-2">&ldquo;{t.content}&rdquo;</p>
+                  {t.client && <p className="text-[11px] text-slate-400 mt-1">{t.client.name}</p>}
                 </div>
                 <div className="flex items-center gap-1 shrink-0">
-                  <button onClick={() => { setEditing(t); setDialogOpen(true) }} className="p-1.5 text-gray-400 hover:text-gray-700"><Pencil className="w-4 h-4" /></button>
+                  <button onClick={() => { setEditing(t); setDialogOpen(true) }} className="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><Pencil className="w-4 h-4" /></button>
                   <AlertDialog>
-                    <AlertDialogTrigger asChild><button className="p-1.5 text-gray-400 hover:text-red-600"><Trash2 className="w-4 h-4" /></button></AlertDialogTrigger>
+                    <AlertDialogTrigger className="p-1.5 text-slate-400 hover:text-red-600 transition-colors"><Trash2 className="w-4 h-4" /></AlertDialogTrigger>
                     <AlertDialogContent>
                       <AlertDialogHeader><AlertDialogTitle>Delete Testimonial</AlertDialogTitle><AlertDialogDescription>This action cannot be undone.</AlertDialogDescription></AlertDialogHeader>
                       <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => handleDelete(t.id)} className="bg-red-600 hover:bg-red-700">Delete</AlertDialogAction></AlertDialogFooter>
@@ -110,42 +110,42 @@ function TestimonialForm({ testimonial, onSuccess }) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Author Name</label>
-          <input {...register('authorName')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
-          {errors.authorName && <p className="text-xs text-red-500 mt-1">{errors.authorName.message}</p>}
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Author Name</label>
+          <input {...register('authorName')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+          {errors.authorName && <p className="text-[11px] text-red-500 mt-1">{errors.authorName.message}</p>}
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Author Title</label>
-          <input {...register('authorTitle')} placeholder="e.g. CEO, Director" className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Author Title</label>
+          <input {...register('authorTitle')} placeholder="e.g. CEO, Director" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Testimonial</label>
-        <textarea {...register('content')} rows={4} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg resize-none" />
-        {errors.content && <p className="text-xs text-red-500 mt-1">{errors.content.message}</p>}
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Testimonial</label>
+        <textarea {...register('content')} rows={4} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
+        {errors.content && <p className="text-[11px] text-red-500 mt-1">{errors.content.message}</p>}
       </div>
       <div className="grid grid-cols-3 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Rating (1-5)</label>
-          <input {...register('rating', { valueAsNumber: true })} type="number" min={1} max={5} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Rating (1-5)</label>
+          <input {...register('rating', { valueAsNumber: true })} type="number" min={1} max={5} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Sort Order</label>
-          <input {...register('sortOrder', { valueAsNumber: true })} type="number" className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Sort Order</label>
+          <input {...register('sortOrder', { valueAsNumber: true })} type="number" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
         <div className="flex items-end pb-2">
           <label className="flex items-center gap-2">
             <input {...register('featured')} type="checkbox" className="rounded" />
-            <span className="text-sm text-gray-700">Featured</span>
+            <span className="text-[13px] text-slate-700">Featured</span>
           </label>
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Author Photo URL</label>
-        <input {...register('authorImage')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Author Photo URL</label>
+        <input {...register('authorImage')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
       </div>
-      <div className="flex justify-end pt-4 border-t">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-6 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 disabled:opacity-50">
+      <div className="flex justify-end pt-4 border-t border-slate-100">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {testimonial ? 'Update' : 'Create'}
         </button>

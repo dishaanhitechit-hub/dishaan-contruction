@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { loginSchema } from '@/lib/validation'
@@ -10,6 +10,7 @@ import { Loader2, Eye, EyeOff } from 'lucide-react'
 
 export default function AdminLoginPage() {
   const router = useRouter()
+  const searchParams = useSearchParams()
   const [showPassword, setShowPassword] = useState(false)
   const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(loginSchema)
@@ -29,67 +30,67 @@ export default function AdminLoginPage() {
       }
 
       toast.success('Welcome back!')
-      router.push('/admin')
-      router.refresh()
+      const redirectTo = searchParams.get('from') || '/admin'
+      window.location.href = redirectTo
     } catch (err) {
       toast.error(err.message)
     }
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50">
-      <div className="w-full max-w-md px-8">
-        <div className="text-center mb-10">
-          <div className="w-14 h-14 mx-auto mb-4 bg-gray-900 flex items-center justify-center text-white font-bold text-xl rounded-lg">
+    <div className="min-h-screen flex items-center justify-center bg-[#F8F9FA]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
+      <div className="w-full max-w-sm px-8">
+        <div className="text-center mb-8">
+          <div className="w-11 h-11 mx-auto mb-4 bg-[#1B2430] flex items-center justify-center text-white font-semibold text-sm">
             D
           </div>
-          <h1 className="text-2xl font-bold text-gray-900">Admin Login</h1>
-          <p className="text-sm text-gray-500 mt-1">Enter your credentials to access the dashboard</p>
+          <h1 className="text-lg font-semibold text-slate-800">Admin Login</h1>
+          <p className="text-[13px] text-slate-500 mt-0.5">Enter your credentials to access the dashboard</p>
         </div>
 
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">Email</label>
+            <label className="block text-[13px] font-medium text-slate-700 mb-1.5">Email</label>
             <input
               {...register('email')}
               type="email"
-              className="w-full px-4 py-2.5 text-sm border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400"
+              className="w-full px-3.5 py-2 text-[13px] border border-slate-200 rounded outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
               placeholder="admin@example.com"
             />
-            {errors.email && <p className="text-xs text-red-500 mt-1">{errors.email.message}</p>}
+            {errors.email && <p className="text-[11px] text-red-500 mt-1">{errors.email.message}</p>}
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1.5">Password</label>
+            <label className="block text-[13px] font-medium text-slate-700 mb-1.5">Password</label>
             <div className="relative">
               <input
                 {...register('password')}
                 type={showPassword ? 'text' : 'password'}
-                className="w-full px-4 py-2.5 pr-10 text-sm border border-gray-300 rounded-lg outline-none focus:ring-2 focus:ring-gray-900/10 focus:border-gray-400"
+                className="w-full px-3.5 py-2 pr-10 text-[13px] border border-slate-200 rounded outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="Enter your password"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
               >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </button>
             </div>
-            {errors.password && <p className="text-xs text-red-500 mt-1">{errors.password.message}</p>}
+            {errors.password && <p className="text-[11px] text-red-500 mt-1">{errors.password.message}</p>}
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full px-4 py-2.5 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full px-4 py-2 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 flex items-center justify-center gap-2 transition-colors"
           >
             {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
             Sign In
           </button>
         </form>
 
-        <p className="text-center text-xs text-gray-400 mt-8">
+        <p className="text-center text-[11px] text-slate-400 mt-8">
           Authorized personnel only
         </p>
       </div>

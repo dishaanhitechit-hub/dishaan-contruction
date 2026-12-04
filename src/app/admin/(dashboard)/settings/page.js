@@ -84,16 +84,16 @@ export default function SettingsAdmin() {
     setSaving(false)
   }
 
-  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-gray-400" /></div>
+  if (loading) return <div className="flex items-center justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>
 
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Website Settings</h1>
-          <p className="text-sm text-gray-500 mt-1">Configure your website and company information</p>
+          <h1 className="text-lg font-semibold text-slate-800">Website Settings</h1>
+          <p className="text-[13px] text-slate-500 mt-0.5">Configure your website and company information</p>
         </div>
-        <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 disabled:opacity-50">
+        <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           Save Settings
         </button>
@@ -106,7 +106,7 @@ export default function SettingsAdmin() {
             <div className="space-y-4">
               {group.fields.map(field => (
                 <div key={field.key}>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">{field.label}</label>
+                  <label className="block text-[13px] font-medium text-slate-700 mb-1">{field.label}</label>
                   {field.type === 'boolean' ? (
                     <label className="flex items-center gap-2">
                       <input
@@ -115,21 +115,21 @@ export default function SettingsAdmin() {
                         onChange={e => handleChange(field.key, e.target.checked ? 'true' : 'false')}
                         className="rounded"
                       />
-                      <span className="text-sm text-gray-600">Enabled</span>
+                      <span className="text-[13px] text-slate-600">Enabled</span>
                     </label>
                   ) : field.type === 'textarea' ? (
                     <textarea
                       value={settings[field.key] || ''}
                       onChange={e => handleChange(field.key, e.target.value)}
                       rows={3}
-                      className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg resize-none"
+                      className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none"
                     />
                   ) : (
                     <input
                       type={field.type === 'url' ? 'url' : 'text'}
                       value={settings[field.key] || ''}
                       onChange={e => handleChange(field.key, e.target.value)}
-                      className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg"
+                      className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none"
                     />
                   )}
                 </div>

@@ -34,47 +34,47 @@ export default function TeamAdmin() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Team Members</h1>
-          <p className="text-sm text-gray-500 mt-1">Manage your leadership and team</p>
+          <h1 className="text-lg font-semibold text-slate-800">Team Members</h1>
+          <p className="text-[13px] text-slate-500 mt-0.5">Manage your leadership and team</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
           <Plus className="w-4 h-4" /> Add Member
         </button>
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-white border border-slate-200/80 overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-gray-400" /></div>
+          <div className="flex items-center justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>
         ) : members.length === 0 ? (
-          <div className="text-center py-20 text-sm text-gray-400">No team members yet</div>
+          <div className="text-center py-20 text-[13px] text-slate-400">No team members yet</div>
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b bg-gray-50">
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Name</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden md:table-cell">Position</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden lg:table-cell">Department</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Order</th>
-                <th className="text-right text-xs font-medium text-gray-500 uppercase px-4 py-3">Actions</th>
+              <tr className="border-b border-slate-200">
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Name</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden md:table-cell">Position</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden lg:table-cell">Department</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Order</th>
+                <th className="text-right text-[11px] font-medium text-slate-500 px-4 py-2.5">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {members.map(m => (
-                <tr key={m.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3">
+                <tr key={m.id} className="hover:bg-slate-50/50 transition-colors">
+                  <td className="px-4 py-2.5">
                     <div className="flex items-center gap-3">
-                      {m.photo ? <img src={m.photo} alt="" className="w-8 h-8 rounded-full object-cover" /> : <div className="w-8 h-8 rounded-full bg-gray-200 flex items-center justify-center text-xs font-medium text-gray-500">{m.name?.charAt(0)}</div>}
-                      <span className="text-sm font-medium text-gray-900">{m.name}</span>
+                      {m.photo ? <img src={m.photo} alt="" className="w-8 h-8 rounded-full object-cover" /> : <div className="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-xs font-medium text-slate-500">{m.name?.charAt(0)}</div>}
+                      <span className="text-[13px] font-medium text-slate-800">{m.name}</span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-500 hidden md:table-cell">{m.position}</td>
-                  <td className="px-4 py-3 text-sm text-gray-500 hidden lg:table-cell">{m.department || '—'}</td>
-                  <td className="px-4 py-3 text-sm text-gray-500">{m.sortOrder}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden md:table-cell">{m.position}</td>
+                  <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden lg:table-cell">{m.department || '—'}</td>
+                  <td className="px-4 py-2.5 text-[13px] text-slate-500">{m.sortOrder}</td>
+                  <td className="px-4 py-2.5">
                     <div className="flex items-center justify-end gap-1">
-                      <button onClick={() => { setEditing(m); setDialogOpen(true) }} className="p-1.5 text-gray-400 hover:text-gray-700"><Pencil className="w-4 h-4" /></button>
+                      <button onClick={() => { setEditing(m); setDialogOpen(true) }} className="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><Pencil className="w-4 h-4" /></button>
                       <AlertDialog>
-                        <AlertDialogTrigger asChild><button className="p-1.5 text-gray-400 hover:text-red-600"><Trash2 className="w-4 h-4" /></button></AlertDialogTrigger>
+                        <AlertDialogTrigger className="p-1.5 text-slate-400 hover:text-red-600 transition-colors"><Trash2 className="w-4 h-4" /></AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader><AlertDialogTitle>Delete Member</AlertDialogTitle><AlertDialogDescription>This action cannot be undone.</AlertDialogDescription></AlertDialogHeader>
                           <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => handleDelete(m.id)} className="bg-red-600 hover:bg-red-700">Delete</AlertDialogAction></AlertDialogFooter>
@@ -119,46 +119,46 @@ function TeamForm({ member, onSuccess }) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Name</label>
-          <input {...register('name')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
-          {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Name</label>
+          <input {...register('name')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+          {errors.name && <p className="text-[11px] text-red-500 mt-1">{errors.name.message}</p>}
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Position</label>
-          <input {...register('position')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
-          {errors.position && <p className="text-xs text-red-500 mt-1">{errors.position.message}</p>}
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Position</label>
+          <input {...register('position')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+          {errors.position && <p className="text-[11px] text-red-500 mt-1">{errors.position.message}</p>}
         </div>
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Department</label>
-          <input {...register('department')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Department</label>
+          <input {...register('department')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Photo URL</label>
-          <input {...register('photo')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Photo URL</label>
+          <input {...register('photo')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Bio</label>
-        <textarea {...register('bio')} rows={3} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg resize-none" />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Bio</label>
+        <textarea {...register('bio')} rows={3} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
-          <input {...register('email')} type="email" className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Email</label>
+          <input {...register('email')} type="email" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">LinkedIn</label>
-          <input {...register('linkedin')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">LinkedIn</label>
+          <input {...register('linkedin')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Sort Order</label>
-        <input {...register('sortOrder', { valueAsNumber: true })} type="number" className="w-20 px-2 py-1 text-sm border border-gray-300 rounded-lg" />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Sort Order</label>
+        <input {...register('sortOrder', { valueAsNumber: true })} type="number" className="w-20 px-2 py-1 text-[13px] border border-slate-200 rounded focus:border-blue-500 outline-none" />
       </div>
-      <div className="flex justify-end pt-4 border-t">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-6 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 disabled:opacity-50">
+      <div className="flex justify-end pt-4 border-t border-slate-100">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {member ? 'Update' : 'Create'}
         </button>

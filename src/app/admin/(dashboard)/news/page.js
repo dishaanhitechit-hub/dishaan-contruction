@@ -50,54 +50,54 @@ export default function NewsAdmin() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">News & Articles</h1>
-          <p className="text-sm text-gray-500 mt-1">Manage company news and blog posts</p>
+          <h1 className="text-lg font-semibold text-slate-800">News & Articles</h1>
+          <p className="text-[13px] text-slate-500 mt-0.5">Manage company news and blog posts</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
           <Plus className="w-4 h-4" /> New Article
         </button>
       </div>
 
-      <div className="relative mb-4 max-w-sm">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-        <input type="text" placeholder="Search articles..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 text-sm border border-gray-200 rounded-lg" />
+      <div className="relative mb-4 max-w-xs">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+        <input type="text" placeholder="Search articles..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-9 pr-4 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-white border border-slate-200/80 overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-gray-400" /></div>
+          <div className="flex items-center justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20 text-sm text-gray-400">No articles found</div>
+          <div className="text-center py-20 text-[13px] text-slate-400">No articles found</div>
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b bg-gray-50">
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Title</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden md:table-cell">Category</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Status</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden lg:table-cell">Date</th>
-                <th className="text-right text-xs font-medium text-gray-500 uppercase px-4 py-3">Actions</th>
+              <tr className="border-b border-slate-200">
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Title</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden md:table-cell">Category</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Status</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden lg:table-cell">Date</th>
+                <th className="text-right text-[11px] font-medium text-slate-500 px-4 py-2.5">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {filtered.map(article => (
-                <tr key={article.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3 text-sm font-medium text-gray-900">{article.title}</td>
-                  <td className="px-4 py-3 text-sm text-gray-500 hidden md:table-cell">{article.category || '—'}</td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${article.status === 'published' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
+                <tr key={article.id} className="hover:bg-slate-50/50 transition-colors">
+                  <td className="px-4 py-2.5 text-[13px] font-medium text-slate-800">{article.title}</td>
+                  <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden md:table-cell">{article.category || '—'}</td>
+                  <td className="px-4 py-2.5">
+                    <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded-sm ${article.status === 'published' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}`}>
                       {article.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-500 hidden lg:table-cell">{article.publishedAt ? format(new Date(article.publishedAt), 'MMM d, yyyy') : '—'}</td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden lg:table-cell">{article.publishedAt ? format(new Date(article.publishedAt), 'MMM d, yyyy') : '—'}</td>
+                  <td className="px-4 py-2.5">
                     <div className="flex items-center justify-end gap-1">
-                      <button onClick={() => handleToggle(article)} className="p-1.5 text-gray-400 hover:text-gray-700">
+                      <button onClick={() => handleToggle(article)} className="p-1.5 text-slate-400 hover:text-blue-600 transition-colors">
                         {article.status === 'published' ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                       </button>
-                      <button onClick={() => { setEditing(article); setDialogOpen(true) }} className="p-1.5 text-gray-400 hover:text-gray-700"><Pencil className="w-4 h-4" /></button>
+                      <button onClick={() => { setEditing(article); setDialogOpen(true) }} className="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><Pencil className="w-4 h-4" /></button>
                       <AlertDialog>
-                        <AlertDialogTrigger asChild><button className="p-1.5 text-gray-400 hover:text-red-600"><Trash2 className="w-4 h-4" /></button></AlertDialogTrigger>
+                        <AlertDialogTrigger className="p-1.5 text-slate-400 hover:text-red-600 transition-colors"><Trash2 className="w-4 h-4" /></AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader><AlertDialogTitle>Delete Article</AlertDialogTitle><AlertDialogDescription>This action cannot be undone.</AlertDialogDescription></AlertDialogHeader>
                           <AlertDialogFooter><AlertDialogCancel>Cancel</AlertDialogCancel><AlertDialogAction onClick={() => handleDelete(article.id)} className="bg-red-600 hover:bg-red-700">Delete</AlertDialogAction></AlertDialogFooter>
@@ -142,45 +142,45 @@ function ArticleForm({ article, onSuccess }) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Title</label>
-          <input {...register('title')} onChange={e => { setValue('title', e.target.value); if (!article) setValue('slug', slugify(e.target.value, { lower: true, strict: true })) }} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
-          {errors.title && <p className="text-xs text-red-500 mt-1">{errors.title.message}</p>}
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Title</label>
+          <input {...register('title')} onChange={e => { setValue('title', e.target.value); if (!article) setValue('slug', slugify(e.target.value, { lower: true, strict: true })) }} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+          {errors.title && <p className="text-[11px] text-red-500 mt-1">{errors.title.message}</p>}
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Slug</label>
-          <input {...register('slug')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Slug</label>
+          <input {...register('slug')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Excerpt</label>
-        <textarea {...register('excerpt')} rows={2} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg resize-none" />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Excerpt</label>
+        <textarea {...register('excerpt')} rows={2} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Content</label>
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Content</label>
         <RichTextEditor content={watch('content')} onChange={val => setValue('content', val)} placeholder="Write article content..." />
       </div>
       <div className="grid grid-cols-3 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Category</label>
-          <input {...register('category')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Category</label>
+          <input {...register('category')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Author</label>
-          <input {...register('author')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Author</label>
+          <input {...register('author')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Status</label>
-          <select {...register('status')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg">
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Status</label>
+          <select {...register('status')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none">
             <option value="draft">Draft</option><option value="published">Published</option>
           </select>
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Cover Image URL</label>
-        <input {...register('coverImage')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Cover Image URL</label>
+        <input {...register('coverImage')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
       </div>
-      <div className="flex justify-end pt-4 border-t">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-6 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 disabled:opacity-50">
+      <div className="flex justify-end pt-4 border-t border-slate-100">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {article ? 'Update' : 'Create'}
         </button>

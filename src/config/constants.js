@@ -58,6 +58,7 @@ export const PAGE_SECTION_TYPES = [
   { value: 'team_members', label: 'Team Members' },
   { value: 'image_gallery', label: 'Image Gallery' },
   { value: 'video_showcase', label: 'Video Showcase' },
+  { value: 'india_map', label: 'India Map' },
   { value: 'cta_banner', label: 'CTA Banner' },
   { value: 'rich_text', label: 'Rich Text' },
   { value: 'timeline', label: 'Timeline' },

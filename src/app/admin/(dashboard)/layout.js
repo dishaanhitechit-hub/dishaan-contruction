@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation'
 import { getSession } from '@/lib/auth/session'
 import AdminSidebar from '@/components/admin/AdminSidebar'
+import AdminShell from '@/components/admin/AdminShell'
 
 export const metadata = {
   title: 'Admin Dashboard | Dishaan Infrastructure',
@@ -14,13 +15,9 @@ export default async function AdminDashboardLayout({ children }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-[#F8F9FA]" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
       <AdminSidebar user={session.user} />
-      <main className="flex-1 lg:ml-64">
-        <div className="p-6 lg:p-8">
-          {children}
-        </div>
-      </main>
+      <AdminShell>{children}</AdminShell>
     </div>
   )
 }

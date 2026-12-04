@@ -37,55 +37,55 @@ export default function ClientsAdmin() {
     <div>
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold text-gray-900">Clients</h1>
-          <p className="text-sm text-gray-500 mt-1">Manage client logos and information</p>
+          <h1 className="text-lg font-semibold text-slate-800">Clients</h1>
+          <p className="text-[13px] text-slate-500 mt-0.5">Manage client logos and information</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
           <Plus className="w-4 h-4" /> Add Client
         </button>
       </div>
 
-      <div className="relative mb-4 max-w-sm">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-        <input type="text" placeholder="Search clients..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-10 pr-4 py-2 text-sm border border-gray-200 rounded-lg" />
+      <div className="relative mb-4 max-w-xs">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
+        <input type="text" placeholder="Search clients..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-9 pr-4 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
       </div>
 
-      <div className="bg-white rounded-lg border border-gray-200 overflow-hidden">
+      <div className="bg-white border border-slate-200/80 overflow-hidden">
         {loading ? (
-          <div className="flex items-center justify-center py-20"><Loader2 className="w-6 h-6 animate-spin text-gray-400" /></div>
+          <div className="flex items-center justify-center py-20"><Loader2 className="w-5 h-5 animate-spin text-slate-400" /></div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20 text-sm text-gray-400">No clients found</div>
+          <div className="text-center py-20 text-[13px] text-slate-400">No clients found</div>
         ) : (
           <table className="w-full">
             <thead>
-              <tr className="border-b bg-gray-50">
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Client</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3 hidden md:table-cell">Industry</th>
-                <th className="text-left text-xs font-medium text-gray-500 uppercase px-4 py-3">Featured</th>
-                <th className="text-right text-xs font-medium text-gray-500 uppercase px-4 py-3">Actions</th>
+              <tr className="border-b border-slate-200">
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Client</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden md:table-cell">Industry</th>
+                <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Featured</th>
+                <th className="text-right text-[11px] font-medium text-slate-500 px-4 py-2.5">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {filtered.map(client => (
-                <tr key={client.id} className="hover:bg-gray-50">
-                  <td className="px-4 py-3">
+                <tr key={client.id} className="hover:bg-slate-50/50 transition-colors">
+                  <td className="px-4 py-2.5">
                     <div className="flex items-center gap-3">
                       {client.logo && <img src={client.logo} alt="" className="w-8 h-8 object-contain" />}
-                      <span className="text-sm font-medium text-gray-900">{client.name}</span>
+                      <span className="text-[13px] font-medium text-slate-800">{client.name}</span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-sm text-gray-500 hidden md:table-cell">{client.industry || '—'}</td>
-                  <td className="px-4 py-3">
-                    <span className={`px-2 py-0.5 text-xs rounded-full ${client.featured ? 'bg-amber-100 text-amber-700' : 'bg-gray-100 text-gray-600'}`}>
+                  <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden md:table-cell">{client.industry || '—'}</td>
+                  <td className="px-4 py-2.5">
+                    <span className={`px-1.5 py-0.5 text-[11px] font-medium rounded-sm ${client.featured ? 'bg-amber-100 text-amber-700' : 'bg-slate-100 text-slate-500'}`}>
                       {client.featured ? 'Yes' : 'No'}
                     </span>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-2.5">
                     <div className="flex items-center justify-end gap-1">
-                      <button onClick={() => { setEditing(client); setDialogOpen(true) }} className="p-1.5 text-gray-400 hover:text-gray-700"><Pencil className="w-4 h-4" /></button>
+                      <button onClick={() => { setEditing(client); setDialogOpen(true) }} className="p-1.5 text-slate-400 hover:text-blue-600 transition-colors"><Pencil className="w-4 h-4" /></button>
                       <AlertDialog>
-                        <AlertDialogTrigger asChild>
-                          <button className="p-1.5 text-gray-400 hover:text-red-600"><Trash2 className="w-4 h-4" /></button>
+                        <AlertDialogTrigger className="p-1.5 text-slate-400 hover:text-red-600 transition-colors">
+                          <Trash2 className="w-4 h-4" />
                         </AlertDialogTrigger>
                         <AlertDialogContent>
                           <AlertDialogHeader>
@@ -138,40 +138,40 @@ function ClientForm({ client, onSuccess }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Company Name</label>
-        <input {...register('name')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
-        {errors.name && <p className="text-xs text-red-500 mt-1">{errors.name.message}</p>}
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Company Name</label>
+        <input {...register('name')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+        {errors.name && <p className="text-[11px] text-red-500 mt-1">{errors.name.message}</p>}
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Logo URL</label>
-        <input {...register('logo')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" placeholder="/uploads/images/..." />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Logo URL</label>
+        <input {...register('logo')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" placeholder="/uploads/images/..." />
       </div>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Industry</label>
-          <input {...register('industry')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Industry</label>
+          <input {...register('industry')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label className="block text-sm font-medium text-gray-700 mb-1">Website</label>
-          <input {...register('website')} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg" />
+          <label className="block text-[13px] font-medium text-slate-700 mb-1">Website</label>
+          <input {...register('website')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
       </div>
       <div>
-        <label className="block text-sm font-medium text-gray-700 mb-1">Description</label>
-        <textarea {...register('description')} rows={3} className="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg resize-none" />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Description</label>
+        <textarea {...register('description')} rows={3} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
       </div>
       <div className="flex items-center gap-4">
         <label className="flex items-center gap-2">
           <input {...register('featured')} type="checkbox" className="rounded" />
-          <span className="text-sm text-gray-700">Featured</span>
+          <span className="text-[13px] text-slate-700">Featured</span>
         </label>
         <div className="flex items-center gap-2">
-          <label className="text-sm text-gray-700">Sort Order</label>
-          <input {...register('sortOrder', { valueAsNumber: true })} type="number" className="w-20 px-2 py-1 text-sm border border-gray-300 rounded-lg" />
+          <label className="text-[13px] text-slate-700">Sort Order</label>
+          <input {...register('sortOrder', { valueAsNumber: true })} type="number" className="w-20 px-2 py-1 text-[13px] border border-slate-200 rounded focus:border-blue-500 outline-none" />
         </div>
       </div>
-      <div className="flex justify-end pt-4 border-t">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-6 py-2 text-sm font-medium text-white bg-gray-900 rounded-lg hover:bg-gray-800 disabled:opacity-50">
+      <div className="flex justify-end pt-4 border-t border-slate-100">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {client ? 'Update' : 'Create'}
         </button>

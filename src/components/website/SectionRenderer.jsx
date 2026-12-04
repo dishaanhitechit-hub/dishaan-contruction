@@ -8,6 +8,7 @@ import ProjectShowcase from './sections/ProjectShowcase'
 import Testimonials from './sections/Testimonials'
 import CtaBanner from './sections/CtaBanner'
 import ClientLogos from './sections/ClientLogos'
+import IndiaMap from './sections/IndiaMap'
 
 const sectionComponents = {
   hero_video: HeroVideo,
@@ -19,6 +20,7 @@ const sectionComponents = {
   testimonials: Testimonials,
   cta_banner: CtaBanner,
   client_logos: ClientLogos,
+  india_map: IndiaMap,
 }
 
 export default function SectionRenderer({ sections = [], data = {} }) {
@@ -41,6 +43,7 @@ export default function SectionRenderer({ sections = [], data = {} }) {
           if (section.type === 'project_showcase') extraProps.projects = data.projects || []
           if (section.type === 'testimonials') extraProps.testimonials = data.testimonials || []
           if (section.type === 'client_logos') extraProps.clients = data.clients || []
+          if (section.type === 'india_map') extraProps.locations = config.locations || data.locations || []
 
           return <Component key={section.id} config={config} {...extraProps} />
         })}
