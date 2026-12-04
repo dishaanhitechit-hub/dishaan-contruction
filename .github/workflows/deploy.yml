@@ -24,4 +24,6 @@ jobs:
             npx prisma generate
             npx prisma db push
             npm run build
-            pm2 restart dishaan-contruction
+            pm2 delete dishaan-contruction || true
+            cd /var/www/dishaan-contruction && PORT=3009 pm2 start npm --name "dishaan-contruction" -- start
+            pm2 save
