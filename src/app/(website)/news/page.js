@@ -6,8 +6,8 @@ import PageHero from '@/components/website/PageHero'
 import AnimatedSection, { AnimatedItem } from '@/components/website/AnimatedSection'
 
 export const metadata = {
-  title: 'News & Insights | Dishaan Infrastructure',
-  description: 'Latest news, updates, and insights from Dishaan Infrastructure.',
+  title: 'News & Insights | Dishaan Hi-tech (India) Pvt. Ltd.',
+  description: 'Latest news, updates, and insights from Dishaan Hi-tech (India) Pvt. Ltd.',
 }
 
 export default async function NewsPage() {

@@ -23,7 +23,7 @@ const milestones = [
 ]
 
 export default function AboutPageClient({ settings = {}, teamMembers = [] }) {
-  const companyName = settings.company_name || 'Dishaan Infrastructure'
+  const companyName = settings.company_name || 'Dishaan Hi-tech (India) Pvt. Ltd.'
 
   return (
     <>

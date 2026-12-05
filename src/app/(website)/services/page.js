@@ -6,7 +6,7 @@ import AnimatedSection, { AnimatedItem } from '@/components/website/AnimatedSect
 
 
 export const metadata = {
-  title: 'Our Services | Dishaan Infrastructure',
+  title: 'Our Services | Dishaan Hi-tech (India) Pvt. Ltd.',
   description: 'Comprehensive construction and infrastructure services including commercial, residential, industrial, and infrastructure development.',
 }
 

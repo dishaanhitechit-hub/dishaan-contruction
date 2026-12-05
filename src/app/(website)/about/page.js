@@ -4,7 +4,7 @@ import AboutPageClient from './AboutPageClient'
 
 
 export const metadata = {
-  title: 'About Us | Dishaan Infrastructure',
+  title: 'About Us | Dishaan Hi-tech (India) Pvt. Ltd.',
   description: 'Learn about our company, our mission, and our team of experienced professionals.',
 }
 

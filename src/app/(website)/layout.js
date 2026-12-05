@@ -7,7 +7,7 @@ import prisma from '@/lib/db'
 export async function generateMetadata() {
   const settings = await getSiteSettings()
   return {
-    title: settings.website_title || 'Dishaan Infrastructure',
+    title: settings.website_title || 'Dishaan Hi-tech (India) Pvt. Ltd.',
     description: settings.meta_description || 'Premium Construction & Infrastructure',
   }
 }

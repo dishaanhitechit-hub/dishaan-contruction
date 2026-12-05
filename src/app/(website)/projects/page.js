@@ -3,7 +3,7 @@ import ProjectsPageClient from './ProjectsPageClient'
 
 
 export const metadata = {
-  title: 'Our Projects | Dishaan Infrastructure',
+  title: 'Our Projects | Dishaan Hi-tech (India) Pvt. Ltd.',
   description: 'Explore our portfolio of completed and ongoing construction and infrastructure projects.',
 }
 

@@ -5,7 +5,7 @@ import PageHero from '@/components/website/PageHero'
 import AnimatedSection, { AnimatedItem } from '@/components/website/AnimatedSection'
 
 export const metadata = {
-  title: 'Careers | Dishaan Infrastructure',
+  title: 'Careers | Dishaan Hi-tech (India) Pvt. Ltd.',
   description: 'Join our team and build your career with one of India\'s leading construction companies.',
 }
 

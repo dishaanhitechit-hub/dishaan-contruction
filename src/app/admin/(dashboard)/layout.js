@@ -4,7 +4,7 @@ import AdminSidebar from '@/components/admin/AdminSidebar'
 import AdminShell from '@/components/admin/AdminShell'
 
 export const metadata = {
-  title: 'Admin Dashboard | Dishaan Infrastructure',
+  title: 'Admin Dashboard | Dishaan Hi-tech (India) Pvt. Ltd.',
 }
 
 export default async function AdminDashboardLayout({ children }) {

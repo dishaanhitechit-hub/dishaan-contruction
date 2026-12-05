@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const project = await prisma.project.findUnique({ where: { slug } })
   if (!project) return {}
   return {
-    title: project.metaTitle || `${project.title} | Dishaan Infrastructure`,
+    title: project.metaTitle || `${project.title} | Dishaan Hi-tech (India) Pvt. Ltd.`,
     description: project.metaDesc || project.excerpt,
   }
 }

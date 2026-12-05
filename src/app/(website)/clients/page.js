@@ -3,7 +3,7 @@ import PageHero from '@/components/website/PageHero'
 import AnimatedSection, { AnimatedItem } from '@/components/website/AnimatedSection'
 
 export const metadata = {
-  title: 'Our Clients | Dishaan Infrastructure',
+  title: 'Our Clients | Dishaan Hi-tech (India) Pvt. Ltd.',
   description: 'Companies and organizations that trust us with their construction and infrastructure projects.',
 }
 

@@ -15,7 +15,7 @@ const playfair = Playfair_Display({
 })
 
 export const metadata = {
-  title: 'Dishaan Infrastructure | Premium Construction & Infrastructure',
+  title: 'Dishaan Hi-tech (India) Pvt. Ltd. | Premium Construction & Infrastructure',
   description: 'Delivering world-class construction, infrastructure development, and project management solutions.',
 }
 
