@@ -4,10 +4,12 @@ import { useRef, useState, useEffect } from 'react'
 import Link from 'next/link'
 import { FALLBACK_HERO_VIDEO, FALLBACK_HERO_POSTER } from '@/config/fallbacks'
 import { motion } from '@/lib/motion'
+import HeroLoader from '@/components/website/HeroLoader'
 
 export default function HeroVideo({ config = {} }) {
   const videoRef = useRef(null)
   const [videoFailed, setVideoFailed] = useState(false)
+  const [videoReady, setVideoReady] = useState(false)
 
   const {
     headline = 'Building India\'s Critical Infrastructure for a Connected Future',
@@ -24,9 +26,11 @@ export default function HeroVideo({ config = {} }) {
   const resolvedPoster = posterImage || FALLBACK_HERO_POSTER
 
   useEffect(() => {
-    if (videoRef.current && resolvedVideo) {
-      videoRef.current.play().catch(() => {})
-    }
+    const video = videoRef.current
+    if (!video || !resolvedVideo) return
+    // The video may already be playing before hydration finished
+    if (video.readyState >= 3 && !video.paused) setVideoReady(true)
+    video.play().catch(() => {})
   }, [resolvedVideo])
 
   const showVideo = resolvedVideo && !videoFailed
@@ -35,6 +39,7 @@ export default function HeroVideo({ config = {} }) {
 
   return (
     <section className="relative overflow-hidden" style={{ height: heroHeight, minHeight: '600px', background: 'var(--color-primary, #022C42)' }}>
+      <HeroLoader ready={!showVideo || videoReady} />
       {showVideo ? (
         <video
           ref={videoRef}
@@ -43,10 +48,11 @@ export default function HeroVideo({ config = {} }) {
           loop
           playsInline
           poster={resolvedPoster}
+          onPlaying={() => setVideoReady(true)}
           onError={() => setVideoFailed(true)}
           className="absolute inset-0 w-full h-full object-cover"
         >
-          <source src={resolvedVideo} type="video/mp4" />
+          <source src={resolvedVideo} type="video/mp4" onError={() => setVideoFailed(true)} />
         </video>
       ) : (
         <div
