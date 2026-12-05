@@ -1,12 +1,32 @@
+
 import { writeFile, unlink, mkdir } from 'fs/promises'
 import path from 'path'
 import { v4 as uuid } from 'uuid'
 
-const UPLOAD_DIR = process.env.UPLOAD_DIR || './uploads'
+// Local: <project>/uploads
+// Production: configured through UPLOAD_DIR
+const UPLOAD_DIR = path.resolve(
+  process.env.UPLOAD_DIR || path.join(process.cwd(), 'uploads')
+)
 
-const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml']
-const ALLOWED_VIDEO_TYPES = ['video/mp4', 'video/webm']
+const ALLOWED_IMAGE_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/svg+xml'
+]
+
+const ALLOWED_VIDEO_TYPES = [
+  'video/mp4',
+  'video/webm'
+]
+
 const MAX_FILE_SIZE = 50 * 1024 * 1024
+
+// Shared path for upload and file-serving APIs
+export function getUploadDir() {
+  return UPLOAD_DIR
+}
 
 export async function uploadFile(file) {
   const buffer = Buffer.from(await file.arrayBuffer())
@@ -23,14 +43,20 @@ export async function uploadFile(file) {
     throw new Error('Unsupported file type.')
   }
 
-  const ext = file.name.split('.').pop().toLowerCase()
-  const filename = `${uuid()}.${ext}`
+  const ext = path.extname(file.name).toLowerCase()
+
+  if (!ext || ext.length > 10) {
+    throw new Error('Invalid file extension.')
+  }
+
+  const filename = `${uuid()}${ext}`
   const subfolder = isImage ? 'images' : 'videos'
   const dirPath = path.join(UPLOAD_DIR, subfolder)
 
   await mkdir(dirPath, { recursive: true })
 
   const filePath = path.join(dirPath, filename)
+
   await writeFile(filePath, buffer)
 
   return {
@@ -43,11 +69,42 @@ export async function uploadFile(file) {
 }
 
 export async function deleteFile(url) {
-  if (!url || !url.startsWith('/uploads/')) return
-  const filePath = path.join(process.cwd(), url)
+  if (!url || typeof url !== 'string') return
+
+  // Only allow files inside our expected upload folders.
+  const match = url.match(/^\/uploads\/(images|videos)\/([^/]+)$/)
+
+  if (!match) {
+    throw new Error('Invalid upload file URL.')
+  }
+
+  const [, subfolder, filename] = match
+
+  if (
+    filename === '.' ||
+    filename === '..' ||
+    path.basename(filename) !== filename
+  ) {
+    throw new Error('Invalid upload filename.')
+  }
+
+  const filePath = path.resolve(UPLOAD_DIR, subfolder, filename)
+  const relativePath = path.relative(UPLOAD_DIR, filePath)
+
+  if (
+    relativePath.startsWith('..') ||
+    path.isAbsolute(relativePath)
+  ) {
+    throw new Error('Invalid upload file path.')
+  }
+
   try {
     await unlink(filePath)
-  } catch {}
+  } catch (error) {
+    if (error.code !== 'ENOENT') {
+      throw error
+    }
+  }
 }
 
 export function getFileUrl(url) {
