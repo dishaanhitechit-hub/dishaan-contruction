@@ -28,22 +28,25 @@ export default function HeroLoader({ ready }) {
 
   const shouldExit = minDone && (ready || timedOut)
 
+  // Depends only on shouldExit (which flips false -> true once), so the
+  // removal timer isn't cancelled by the phase change it triggers.
   useEffect(() => {
-    if (!shouldExit || phase !== 'show') return
+    if (!shouldExit) return
     setPhase('exit')
     const t = setTimeout(() => setPhase('gone'), EXIT_MS)
     return () => clearTimeout(t)
-  }, [shouldExit, phase])
+  }, [shouldExit])
 
-  // Lock scrolling while the loader covers the page
+  // Lock scrolling only while the loader is fully on screen
+  const locked = phase === 'show'
   useEffect(() => {
-    if (phase === 'gone') return
-    const prev = document.documentElement.style.overflow
-    document.documentElement.style.overflow = 'hidden'
+    if (!locked) return
+    const html = document.documentElement
+    html.style.overflow = 'hidden'
     return () => {
-      document.documentElement.style.overflow = prev
+      html.style.overflow = ''
     }
-  }, [phase])
+  }, [locked])
 
   if (phase === 'gone') return null
 
