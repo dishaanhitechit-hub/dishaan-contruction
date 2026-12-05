@@ -1,6 +1,7 @@
 'use client'
 
-import { Target, Eye, Shield, Award, Users, TrendingUp } from 'lucide-react'
+import { Target, Eye, Shield, Award, Users, TrendingUp, Flag, Building2, HardHat, BadgeCheck, MapPinned, Cpu } from 'lucide-react'
+import JourneyTimeline from '@/components/website/JourneyTimeline'
 import PageHero from '@/components/website/PageHero'
 import { motion, viewport, fadeUp, fadeDown, slideFromLeft, slideFromRight, imageReveal, scaleUp, clipReveal, staggerContainer, staggerContainerSlow } from '@/lib/motion'
 
@@ -14,12 +15,12 @@ const values = [
 ]
 
 const milestones = [
-  { year: '2009', title: 'Company Founded', description: 'Established with a vision to transform construction quality in India.' },
-  { year: '2012', title: 'First Major Project', description: 'Completed our first commercial complex, establishing our reputation for quality.' },
-  { year: '2015', title: 'Infrastructure Division', description: 'Expanded into large-scale infrastructure development projects.' },
-  { year: '2018', title: 'ISO Certification', description: 'Achieved ISO 9001 and ISO 14001 certifications for quality and environmental management.' },
-  { year: '2021', title: 'Regional Expansion', description: 'Expanded operations across multiple states with 200+ completed projects.' },
-  { year: '2024', title: 'Digital Transformation', description: 'Implemented advanced project management and BIM technologies.' }
+  { year: '2009', icon: Flag, title: 'Company Founded', description: 'Established with a vision to transform construction quality in India.' },
+  { year: '2012', icon: Building2, title: 'First Major Project', description: 'Completed our first commercial complex, establishing our reputation for quality.' },
+  { year: '2015', icon: HardHat, title: 'Infrastructure Division', description: 'Expanded into large-scale infrastructure development projects.' },
+  { year: '2018', icon: BadgeCheck, title: 'ISO Certification', description: 'Achieved ISO 9001 and ISO 14001 certifications for quality and environmental management.' },
+  { year: '2021', icon: MapPinned, title: 'Regional Expansion', description: 'Expanded operations across multiple states with 200+ completed projects.' },
+  { year: '2024', icon: Cpu, title: 'Digital Transformation', description: 'Implemented advanced project management and BIM technologies.' }
 ]
 
 export default function AboutPageClient({ settings = {}, teamMembers = [] }) {
@@ -156,46 +157,32 @@ export default function AboutPageClient({ settings = {}, teamMembers = [] }) {
       <section className="py-[var(--section-spacing,100px)]" style={{ background: 'var(--color-surface, #F5F5F5)' }}>
         <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
           <motion.div
-            className="max-w-2xl mb-14"
+            className="max-w-2xl mx-auto text-center mb-16 lg:mb-20"
             variants={fadeDown}
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
           >
-            <h2 className="text-3xl lg:text-[2.5rem] leading-tight" style={{
+            <span
+              className="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em]"
+              style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-accent, #ED8B00)' }}
+            >
+              <span className="h-px w-8" style={{ background: 'currentColor' }} />
+              Since {milestones[0].year}
+              <span className="h-px w-8" style={{ background: 'currentColor' }} />
+            </span>
+            <h2 className="mt-4 text-3xl lg:text-[2.75rem] leading-tight" style={{
               fontFamily: 'var(--font-heading)',
               fontWeight: 'var(--font-weight-heading, 500)',
               color: 'var(--color-heading-text, #212529)'
             }}>
               Our Journey
             </h2>
+            <p className="mt-4 text-base leading-relaxed" style={{ color: 'var(--color-muted-text, #6B7280)' }}>
+              {new Date().getFullYear() - Number(milestones[0].year)}+ years of building, growing and raising the bar for construction quality across India.
+            </p>
           </motion.div>
-          <div className="relative">
-            <div className="absolute left-4 lg:left-1/2 top-0 bottom-0 w-px" style={{ background: 'var(--color-border, #E5E7EB)' }} />
-            {milestones.map((m, i) => (
-              <motion.div
-                key={i}
-                className={`relative flex items-start gap-8 mb-12 ${i % 2 === 0 ? 'lg:flex-row' : 'lg:flex-row-reverse'}`}
-                variants={i % 2 === 0 ? slideFromLeft : slideFromRight}
-                initial="hidden"
-                whileInView="visible"
-                viewport={viewport}
-              >
-                <div className={`flex-1 ${i % 2 === 0 ? 'lg:text-right' : ''} hidden lg:block`} />
-                <div className="relative z-10 w-8 h-8 shrink-0 flex items-center justify-center text-white text-xs font-medium" style={{
-                  backgroundColor: 'var(--color-accent, #ED8B00)',
-                  borderRadius: '50%'
-                }}>
-                  {i + 1}
-                </div>
-                <div className="flex-1 pb-2">
-                  <div className="text-sm font-medium mb-1" style={{ color: 'var(--color-accent, #ED8B00)' }}>{m.year}</div>
-                  <h3 className="text-lg font-medium mb-1" style={{ fontFamily: 'var(--font-heading)', color: 'var(--color-heading-text)' }}>{m.title}</h3>
-                  <p className="text-sm" style={{ color: 'var(--color-muted-text, #6B7280)' }}>{m.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          <JourneyTimeline milestones={milestones} />
         </div>
       </section>
 
