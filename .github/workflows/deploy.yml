@@ -29,6 +29,24 @@ jobs:
             echo "Installing dependencies..."
             npm ci
 
+            echo "Backing up database..."
+            DB_URL=$(grep -E '^DATABASE_URL=' .env | head -n1 | cut -d= -f2- | tr -d "\"'" || true)
+            DB_PATH="${DB_URL#file:}"
+            case "$DB_PATH" in
+              /*) ;;
+              *) DB_PATH="prisma/${DB_PATH#./}" ;;
+            esac
+            if [ -n "$DB_URL" ] && [ -f "$DB_PATH" ]; then
+              cp "$DB_PATH" "$DB_PATH.bak-$(date +%Y%m%d-%H%M%S)"
+              ls -1t "$DB_PATH".bak-* | tail -n +6 | xargs -r rm --
+              echo "Backup saved next to $DB_PATH (keeping last 5)"
+            else
+              echo "WARNING: database file not found from DATABASE_URL, skipping backup"
+            fi
+
+            echo "Applying database migrations..."
+            npx prisma migrate deploy
+
             echo "Generating Prisma client..."
             npx prisma generate
 
