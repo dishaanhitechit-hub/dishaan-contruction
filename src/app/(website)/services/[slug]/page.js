@@ -5,6 +5,7 @@ import { ArrowRight } from 'lucide-react'
 import PageHero from '@/components/website/PageHero'
 import AnimatedSection, { AnimatedItem } from '@/components/website/AnimatedSection'
 
+export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
   const { slug } = await params

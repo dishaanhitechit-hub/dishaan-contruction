@@ -49,12 +49,12 @@ export default function NewsAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">News & Articles</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage company news and blog posts</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors self-start sm:self-auto">
           <Plus className="w-4 h-4" /> New Article
         </button>
       </div>
@@ -70,6 +70,7 @@ export default function NewsAdmin() {
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 text-[13px] text-slate-400">No articles found</div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
@@ -110,6 +111,7 @@ export default function NewsAdmin() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 
@@ -141,7 +143,7 @@ function ArticleForm({ article, onSuccess }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Title</label>
           <input {...register('title')} onChange={e => { setValue('title', e.target.value); if (!article) setValue('slug', slugify(e.target.value, { lower: true, strict: true })) }} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
@@ -160,7 +162,7 @@ function ArticleForm({ article, onSuccess }) {
         <label className="block text-[13px] font-medium text-slate-700 mb-1">Content</label>
         <RichTextEditor content={watch('content')} onChange={val => setValue('content', val)} placeholder="Write article content..." />
       </div>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Category</label>
           <input {...register('category')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />

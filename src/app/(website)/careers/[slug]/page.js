@@ -5,6 +5,7 @@ import PageHero from '@/components/website/PageHero'
 import ApplicationForm from './ApplicationForm'
 import AnimatedSection from '@/components/website/AnimatedSection'
 
+export const dynamic = 'force-dynamic'
 
 export default async function CareerDetailPage({ params }) {
   const { slug } = await params

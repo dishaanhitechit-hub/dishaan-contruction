@@ -85,7 +85,7 @@ export default function AdminSidebar({ user }) {
       {/* Logo */}
       <div className={`flex items-center border-b border-white/[0.08] ${collapsed ? 'px-0 justify-center h-14' : 'px-5 h-14'}`}>
         <Link href="/admin" className={`flex items-center gap-2.5 ${collapsed ? 'justify-center' : ''}`}>
-          <div className="w-7 h-7 bg-blue-600 flex items-center justify-center text-white font-semibold text-xs rounded">D</div>
+          <img src="/icons/company_logo.png" alt="Dishaan" className={`${collapsed ? 'w-7 h-7' : 'h-7'} object-contain`} />
           {!collapsed && (
             <span className="text-[13px] font-semibold text-white tracking-tight">Dishaan CMS</span>
           )}

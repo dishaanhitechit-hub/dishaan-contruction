@@ -42,7 +42,7 @@ export default function ProjectsPageClient({ projects = [], categories = [] }) {
             whileInView="visible"
             viewport={viewport}
           >
-            <div className="inline-flex border overflow-hidden" style={{ borderColor: 'var(--color-border, #E5E7EB)', borderRadius: 'var(--radius-button, 4px)' }}>
+            <div className="inline-flex flex-wrap border overflow-hidden" style={{ borderColor: 'var(--color-border, #E5E7EB)', borderRadius: 'var(--radius-button, 4px)' }}>
               <button
                 onClick={() => setActiveCategory('all')}
                 className={`px-5 py-2.5 text-sm font-medium transition-colors duration-200 ${

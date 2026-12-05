@@ -52,12 +52,12 @@ export default function TestimonialsAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Testimonials</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage client testimonials and reviews</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors self-start sm:self-auto">
           <Plus className="w-4 h-4" /> Add Testimonial
         </button>
       </div>
@@ -136,7 +136,7 @@ function TestimonialForm({ testimonial, onSuccess }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Author</label>
           <input {...register('author')} placeholder="e.g. Plant Manager" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
@@ -156,7 +156,7 @@ function TestimonialForm({ testimonial, onSuccess }) {
         <textarea {...register('content')} rows={5} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
         {errors.content && <p className="text-[11px] text-red-500 mt-1">{errors.content.message}</p>}
       </div>
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Rating (1-5)</label>
           <input {...register('rating', { valueAsNumber: true })} type="number" min={1} max={5} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />

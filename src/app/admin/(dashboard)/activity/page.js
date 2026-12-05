@@ -39,6 +39,7 @@ export default function ActivityAdmin() {
           <div className="text-center py-20 text-[13px] text-slate-400">No activity recorded yet</div>
         ) : (
           <>
+            <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-slate-200">
@@ -67,6 +68,7 @@ export default function ActivityAdmin() {
                 ))}
               </tbody>
             </table>
+            </div>
 
             {data.pages > 1 && (
               <div className="flex items-center justify-between px-4 py-2.5 border-t bg-gray-50">

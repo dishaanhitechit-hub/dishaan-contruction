@@ -52,12 +52,12 @@ export default function TeamAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Team Members</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage your leadership and team</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors self-start sm:self-auto">
           <Plus className="w-4 h-4" /> Add Member
         </button>
       </div>
@@ -68,14 +68,15 @@ export default function TeamAdmin() {
         ) : members.length === 0 ? (
           <div className="text-center py-20 text-[13px] text-slate-400">No team members yet</div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
                 <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5">Name</th>
                 <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden md:table-cell">Position</th>
                 <th className="text-left text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden lg:table-cell">Department</th>
-                <th className="text-center text-[11px] font-medium text-slate-500 px-4 py-2.5">Featured</th>
-                <th className="text-center text-[11px] font-medium text-slate-500 px-4 py-2.5">Status</th>
+                <th className="text-center text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden sm:table-cell">Featured</th>
+                <th className="text-center text-[11px] font-medium text-slate-500 px-4 py-2.5 hidden sm:table-cell">Status</th>
                 <th className="text-right text-[11px] font-medium text-slate-500 px-4 py-2.5">Actions</th>
               </tr>
             </thead>
@@ -90,12 +91,12 @@ export default function TeamAdmin() {
                   </td>
                   <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden md:table-cell">{m.role}</td>
                   <td className="px-4 py-2.5 text-[13px] text-slate-500 hidden lg:table-cell">{m.department || '—'}</td>
-                  <td className="px-4 py-2.5 text-center">
+                  <td className="px-4 py-2.5 text-center hidden sm:table-cell">
                     <button onClick={() => handleToggleFeatured(m)} className="p-1 transition-colors" title={m.featured ? 'Remove from featured' : 'Mark as featured'}>
                       <Star className={`w-4 h-4 ${m.featured ? 'text-amber-500 fill-amber-500' : 'text-slate-300 hover:text-amber-400'}`} />
                     </button>
                   </td>
-                  <td className="px-4 py-2.5 text-center">
+                  <td className="px-4 py-2.5 text-center hidden sm:table-cell">
                     <button onClick={() => handleToggleStatus(m)} className="transition-colors" title={m.status === 'published' ? 'Unpublish' : 'Publish'}>
                       <span className={`inline-flex px-1.5 py-0.5 text-[11px] font-medium rounded-sm cursor-pointer ${m.status === 'published' ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'bg-slate-100 text-slate-500 hover:bg-slate-200'}`}>
                         {m.status}
@@ -118,6 +119,7 @@ export default function TeamAdmin() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 
@@ -149,7 +151,7 @@ function TeamForm({ member, onSuccess }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Name</label>
           <input {...register('name')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
@@ -161,7 +163,7 @@ function TeamForm({ member, onSuccess }) {
           {errors.role && <p className="text-[11px] text-red-500 mt-1">{errors.role.message}</p>}
         </div>
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Department</label>
           <input {...register('department')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
@@ -175,7 +177,7 @@ function TeamForm({ member, onSuccess }) {
         <label className="block text-[13px] font-medium text-slate-700 mb-1">Bio</label>
         <textarea {...register('bio')} rows={5} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Email</label>
           <input {...register('email')} type="email" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />

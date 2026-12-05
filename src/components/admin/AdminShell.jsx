@@ -33,10 +33,10 @@ export default function AdminShell({ children }) {
 
   return (
     <main
-      className="flex-1 transition-all duration-200 ease-in-out"
-      style={{ marginLeft: collapsed ? 56 : 220 }}
+      className="flex-1 transition-all duration-200 ease-in-out ml-0 lg:ml-[var(--sidebar-w)]"
+      style={{ '--sidebar-w': collapsed ? '56px' : '220px' }}
     >
-      <div className="px-6 py-5 max-w-[1400px]">
+      <div className="px-4 sm:px-6 py-5 pt-14 lg:pt-5 max-w-[1400px]">
         {children}
       </div>
     </main>

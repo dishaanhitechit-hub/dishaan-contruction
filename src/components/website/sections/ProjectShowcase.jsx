@@ -45,7 +45,7 @@ export default function ProjectShowcase({ config = {}, projects = [] }) {
             whileInView="visible"
             viewport={viewport}
           >
-            <div className="inline-flex border overflow-hidden" style={{ borderColor: 'var(--color-border, #E5E7EB)', borderRadius: 'var(--radius-button, 4px)' }}>
+            <div className="inline-flex flex-wrap border overflow-hidden" style={{ borderColor: 'var(--color-border, #E5E7EB)', borderRadius: 'var(--radius-button, 4px)' }}>
               {categories.map(cat => (
                 <button
                   key={cat}

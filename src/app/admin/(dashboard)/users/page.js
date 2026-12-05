@@ -49,12 +49,12 @@ export default function UsersAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Admin Users</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage admin accounts and roles</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors self-start sm:self-auto">
           <Plus className="w-4 h-4" /> Add User
         </button>
       </div>
@@ -65,6 +65,7 @@ export default function UsersAdmin() {
         ) : users.length === 0 ? (
           <div className="text-center py-20 text-[13px] text-slate-400">No users found (requires super admin access)</div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
@@ -115,6 +116,7 @@ export default function UsersAdmin() {
               })}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 

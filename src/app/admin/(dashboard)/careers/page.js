@@ -52,13 +52,13 @@ export default function CareersAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Careers</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage job positions and applications</p>
         </div>
         {tab === 'positions' && (
-          <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+          <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors self-start sm:self-auto">
             <Plus className="w-4 h-4" /> New Position
           </button>
         )}
@@ -80,6 +80,7 @@ export default function CareersAdmin() {
           {positions.length === 0 ? (
             <div className="text-center py-20 text-[13px] text-slate-400">No positions yet</div>
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-slate-200">
@@ -121,6 +122,7 @@ export default function CareersAdmin() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </div>
       ) : (
@@ -128,6 +130,7 @@ export default function CareersAdmin() {
           {applications.length === 0 ? (
             <div className="text-center py-20 text-[13px] text-slate-400">No applications yet</div>
           ) : (
+            <div className="overflow-x-auto">
             <table className="w-full">
               <thead>
                 <tr className="border-b border-slate-200">
@@ -159,6 +162,7 @@ export default function CareersAdmin() {
                 ))}
               </tbody>
             </table>
+            </div>
           )}
         </div>
       )}
@@ -211,7 +215,7 @@ function PositionForm({ position, onSuccess }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Title</label>
           <input {...register('title')} onChange={e => { setValue('title', e.target.value); if (!position) setValue('slug', slugify(e.target.value, { lower: true, strict: true })) }} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
@@ -222,7 +226,7 @@ function PositionForm({ position, onSuccess }) {
           <input {...register('slug')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Department</label>
           <input {...register('department')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
@@ -246,7 +250,7 @@ function PositionForm({ position, onSuccess }) {
         <label className="block text-[13px] font-medium text-slate-700 mb-1">Requirements</label>
         <RichTextEditor content={watch('requirements')} onChange={val => setValue('requirements', val)} placeholder="List requirements..." />
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Salary Range</label>
           <input {...register('salaryRange')} placeholder="e.g. ₹8L - ₹15L" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />

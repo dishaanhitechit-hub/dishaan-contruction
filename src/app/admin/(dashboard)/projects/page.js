@@ -69,7 +69,7 @@ export default function ProjectsAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Projects</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage your project portfolio</p>
@@ -84,7 +84,7 @@ export default function ProjectsAdmin() {
         </div>
       </div>
 
-      <div className="flex items-center gap-3 mb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
         <div className="relative max-w-xs flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400" />
           <input type="text" placeholder="Search projects..." value={search} onChange={e => setSearch(e.target.value)} className="w-full pl-9 pr-4 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
@@ -106,6 +106,7 @@ export default function ProjectsAdmin() {
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 text-[13px] text-slate-400">No projects found</div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
@@ -173,6 +174,7 @@ export default function ProjectsAdmin() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 
@@ -290,7 +292,7 @@ function ProjectForm({ project, categories = [], onSuccess }) {
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Title</label>
           <input {...register('title')} onChange={e => { setValue('title', e.target.value); if (!project) setValue('slug', slugify(e.target.value, { lower: true, strict: true })) }} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
@@ -309,7 +311,7 @@ function ProjectForm({ project, categories = [], onSuccess }) {
         <label className="block text-[13px] font-medium text-slate-700 mb-1">Description</label>
         <RichTextEditor content={watch('description')} onChange={val => setValue('description', val)} placeholder="Describe this project..." />
       </div>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Category</label>
           <select {...register('categoryId')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none">
@@ -326,7 +328,7 @@ function ProjectForm({ project, categories = [], onSuccess }) {
           <input {...register('completionDate')} placeholder="e.g. March 2024" className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
       </div>
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Status</label>
           <select {...register('status')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none">

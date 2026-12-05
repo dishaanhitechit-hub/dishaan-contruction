@@ -73,12 +73,12 @@ export default function NavigationAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Navigation</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage header navigation links</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 self-start sm:self-auto">
           <button onClick={addItem} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-gray-200 rounded-lg hover:bg-slate-50/50 transition-colors">
             <Plus className="w-4 h-4" /> Add Link
           </button>

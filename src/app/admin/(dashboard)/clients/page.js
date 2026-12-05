@@ -45,12 +45,12 @@ export default function ClientsAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Clients</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage client logos and information</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors self-start sm:self-auto">
           <Plus className="w-4 h-4" /> Add Client
         </button>
       </div>
@@ -70,6 +70,7 @@ export default function ClientsAdmin() {
         ) : filtered.length === 0 ? (
           <div className="text-center py-20 text-[13px] text-slate-400">No clients found</div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
@@ -122,6 +123,7 @@ export default function ClientsAdmin() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 
@@ -164,7 +166,7 @@ function ClientForm({ client, onSuccess }) {
         <label className="block text-[13px] font-medium text-slate-700 mb-1">Logo</label>
         <MediaPicker value={watch('logo') || ''} onChange={val => setValue('logo', val)} label="Logo" />
       </div>
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Industry</label>
           <input {...register('industry')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />

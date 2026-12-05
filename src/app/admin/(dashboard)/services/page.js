@@ -68,14 +68,14 @@ export default function ServicesAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Services</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage your company services</p>
         </div>
         <button
           onClick={openNew}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors self-start sm:self-auto"
         >
           <Plus className="w-3.5 h-3.5" /> Add Service
         </button>
@@ -102,6 +102,7 @@ export default function ServicesAdmin() {
             {search ? 'No services match your search' : 'No services yet. Create your first service.'}
           </div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
@@ -161,6 +162,7 @@ export default function ServicesAdmin() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 

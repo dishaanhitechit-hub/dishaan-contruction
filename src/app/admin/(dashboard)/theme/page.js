@@ -107,7 +107,7 @@ export default function ThemeAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Theme & Appearance</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">
@@ -115,7 +115,7 @@ export default function ThemeAdmin() {
           </p>
         </div>
         {hasChanges && (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 self-start sm:self-auto">
             {selectedPreset && (
               <button onClick={applyPreset} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 disabled:opacity-50 transition-colors">
                 {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}

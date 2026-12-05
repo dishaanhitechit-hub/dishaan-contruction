@@ -80,12 +80,12 @@ export default function MediaAdmin() {
 
   return (
     <div>
-      <div className="flex items-center justify-between mb-6">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
         <div>
           <h1 className="text-lg font-semibold text-slate-800">Media Library</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">{assets.length} files</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 self-start sm:self-auto">
           <input ref={fileRef} type="file" multiple accept="image/*,video/*" onChange={handleUpload} className="hidden" id="upload" />
           <label htmlFor="upload" className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 cursor-pointer transition-colors">
             {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
@@ -134,6 +134,7 @@ export default function MediaAdmin() {
         </div>
       ) : (
         <div className="bg-white border border-slate-200/80 overflow-hidden">
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
@@ -186,6 +187,7 @@ export default function MediaAdmin() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

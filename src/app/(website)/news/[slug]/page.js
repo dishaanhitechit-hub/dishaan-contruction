@@ -5,6 +5,7 @@ import { format } from 'date-fns'
 import PageHero from '@/components/website/PageHero'
 import AnimatedSection from '@/components/website/AnimatedSection'
 
+export const dynamic = 'force-dynamic'
 
 export default async function ArticlePage({ params }) {
   const { slug } = await params

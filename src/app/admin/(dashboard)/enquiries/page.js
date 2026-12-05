@@ -33,6 +33,7 @@ export default function EnquiriesAdmin() {
             <p className="text-[13px] text-slate-400">No enquiries yet</p>
           </div>
         ) : (
+          <div className="overflow-x-auto">
           <table className="w-full">
             <thead>
               <tr className="border-b border-slate-200">
@@ -63,6 +64,7 @@ export default function EnquiriesAdmin() {
               ))}
             </tbody>
           </table>
+          </div>
         )}
       </div>
 
