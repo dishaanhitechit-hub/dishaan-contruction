@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, memo, useMemo } from 'react'
+import { useState, useEffect, memo, useMemo } from 'react'
 import { ComposableMap, Geographies, Geography, Marker } from 'react-simple-maps'
 import { HardHat } from 'lucide-react'
 import { motion, viewport, fadeUp, slideFromLeft, slideFromRight, staggerContainer, blurIn } from '@/lib/motion'
@@ -35,15 +35,28 @@ const CITY_COORDS = {
   'Thiruvananthapuram': [76.9366, 8.5241],
   'Noida': [77.3910, 28.5355],
   'Gurugram': [77.0266, 28.4595],
+  'Howrah': [88.2636, 22.5958],
+  'Uluberia': [88.1073, 22.4710],
+  'Panchla': [88.0786, 22.5283],
+  'Dhulagarh': [88.0892, 22.5500],
+  'Jhargram': [86.9842, 22.4544],
+  'Kharagpur': [87.3119, 22.3460],
+  'Mejia': [87.1200, 23.5300],
+  'Bankura': [87.0724, 23.2328],
+  'Shillong': [91.8933, 25.5788],
+  'Meghalaya': [91.8933, 25.5788],
+  'Kurnool': [78.0373, 15.8281],
 }
 
 const DEFAULT_LOCATIONS = [
-  { name: 'Delhi NCR', projects: 12 },
-  { name: 'Mumbai', projects: 8 },
-  { name: 'Bangalore', projects: 6 },
-  { name: 'Hyderabad', projects: 5 },
-  { name: 'Chennai', projects: 4 },
-  { name: 'Kolkata', projects: 3 },
+  { name: 'Uluberia', projects: 1 },
+  { name: 'Panchla', projects: 1 },
+  { name: 'Jhargram', projects: 1 },
+  { name: 'Kharagpur', projects: 1 },
+  { name: 'Mejia', projects: 1 },
+  { name: 'Meghalaya', projects: 1 },
+  { name: 'Kurnool', projects: 1 },
+  { name: 'Dhulagarh', projects: 1 },
 ]
 
 const INDIA_ID = '356'
@@ -121,6 +134,8 @@ const MapChart = memo(function MapChart({ locations, hoveredCity, setHoveredCity
 
 export default function IndiaMap({ config = {}, locations = [] }) {
   const [hoveredCity, setHoveredCity] = useState(null)
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => { setMounted(true) }, [])
 
   const {
     heading = 'Our Presence Across India',
@@ -162,11 +177,13 @@ export default function IndiaMap({ config = {}, locations = [] }) {
             whileInView="visible"
             viewport={viewport}
           >
-            <MapChart
-              locations={displayLocations}
-              hoveredCity={hoveredCity}
-              setHoveredCity={setHoveredCity}
-            />
+            {mounted && (
+              <MapChart
+                locations={displayLocations}
+                hoveredCity={hoveredCity}
+                setHoveredCity={setHoveredCity}
+              />
+            )}
           </motion.div>
 
           <motion.div

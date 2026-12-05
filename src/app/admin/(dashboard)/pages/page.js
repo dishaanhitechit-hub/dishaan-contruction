@@ -46,7 +46,7 @@ export default function PagesAdmin() {
           <h1 className="text-lg font-semibold text-slate-800">Pages</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage website pages and their sections</p>
         </div>
-        <button onClick={() => setDialogOpen(true)} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+        <button onClick={() => setDialogOpen(true)} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
           <Plus className="w-3.5 h-3.5" /> New Page
         </button>
       </div>
@@ -108,7 +108,7 @@ export default function PagesAdmin() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-2xl">
           <DialogHeader><DialogTitle>Create New Page</DialogTitle></DialogHeader>
           <NewPageForm onSuccess={() => { setDialogOpen(false); fetchPages() }} />
         </DialogContent>
@@ -143,7 +143,7 @@ function NewPageForm({ onSuccess }) {
         <input {...register('slug', { required: 'Slug is required' })} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
       </div>
       <div className="flex justify-end pt-4 border-t border-slate-100">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 disabled:opacity-50 transition-colors">
           {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
           Create Page
         </button>

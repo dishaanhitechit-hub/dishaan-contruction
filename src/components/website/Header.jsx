@@ -21,7 +21,8 @@ export default function Header({ navItems = [], settings = {} }) {
     setMobileOpen(false)
   }, [pathname])
 
-  const companyName = settings.company_name || 'Dishaan Infrastructure'
+  const companyName = settings.company_name || 'Dishaan Hi-tech'
+  const companyLogo = settings.company_logo || '/icons/company_logo.png'
   const erpEnabled = settings.erp_portal_enabled === 'true'
   const erpUrl = settings.erp_portal_url
   const erpLabel = settings.erp_portal_label || 'Employee Portal'
@@ -37,22 +38,11 @@ export default function Header({ navItems = [], settings = {} }) {
       <div className="mx-auto max-w-[var(--container-width,1280px)] px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-10 h-10 flex items-center justify-center text-white font-bold text-lg" style={{
-              backgroundColor: 'var(--color-accent, #ED8B00)',
-              borderRadius: 'var(--radius-base, 2px)'
-            }}>
-              {companyName.charAt(0)}
-            </div>
-            <div className="text-white">
-              <div className="text-lg font-medium tracking-tight leading-tight" style={{ fontFamily: 'var(--font-heading)' }}>
-                {companyName.split(' ')[0]}
-              </div>
-              {companyName.split(' ').length > 1 && (
-                <div className="text-[10px] tracking-[0.2em] uppercase opacity-60 leading-tight" style={{ fontFamily: 'var(--font-body)' }}>
-                  {companyName.split(' ').slice(1).join(' ')}
-                </div>
-              )}
-            </div>
+            <img
+              src={companyLogo}
+              alt={companyName}
+              className="h-12 w-auto object-contain rounded-sm"
+            />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1" style={{ fontFamily: 'var(--font-nav, var(--font-body))' }}>

@@ -10,6 +10,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { serviceSchema } from '@/lib/validation'
 import slugify from 'slugify'
 import RichTextEditor from '@/components/admin/RichTextEditor'
+import MediaPicker from '@/components/admin/MediaPicker'
 
 export default function ServicesAdmin() {
   const [services, setServices] = useState([])
@@ -74,7 +75,7 @@ export default function ServicesAdmin() {
         </div>
         <button
           onClick={openNew}
-          className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors"
+          className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors"
         >
           <Plus className="w-3.5 h-3.5" /> Add Service
         </button>
@@ -165,7 +166,7 @@ export default function ServicesAdmin() {
 
       {/* Create/Edit Dialog */}
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle>{editing ? 'Edit Service' : 'Create Service'}</DialogTitle>
           </DialogHeader>
@@ -238,7 +239,7 @@ function ServiceForm({ service, onSuccess }) {
 
       <div>
         <label className="block text-[13px] font-medium text-slate-700 mb-1">Excerpt</label>
-        <textarea {...register('excerpt')} rows={2} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded resize-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+        <textarea {...register('excerpt')} rows={3} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded resize-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
       </div>
 
       <div>
@@ -266,8 +267,8 @@ function ServiceForm({ service, onSuccess }) {
       </div>
 
       <div>
-        <label className="block text-[13px] font-medium text-slate-700 mb-1">Cover Image URL</label>
-        <input {...register('coverImage')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" placeholder="/uploads/images/..." />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Cover Image</label>
+        <MediaPicker value={watch('coverImage') || ''} onChange={val => setValue('coverImage', val)} label="Cover image" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -277,7 +278,7 @@ function ServiceForm({ service, onSuccess }) {
         </div>
         <div>
           <label className="block text-[13px] font-medium text-slate-700 mb-1">Meta Description</label>
-          <input {...register('metaDesc')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+          <textarea {...register('metaDesc')} rows={3} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded resize-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
         </div>
       </div>
 
@@ -285,7 +286,7 @@ function ServiceForm({ service, onSuccess }) {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 disabled:opacity-50 transition-colors"
         >
           {isSubmitting && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
           {service ? 'Update Service' : 'Create Service'}

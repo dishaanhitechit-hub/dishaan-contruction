@@ -87,7 +87,7 @@ export default function MediaAdmin() {
         </div>
         <div className="flex items-center gap-3">
           <input ref={fileRef} type="file" multiple accept="image/*,video/*" onChange={handleUpload} className="hidden" id="upload" />
-          <label htmlFor="upload" className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 cursor-pointer transition-colors">
+          <label htmlFor="upload" className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 cursor-pointer transition-colors">
             {uploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />}
             Upload Files
           </label>

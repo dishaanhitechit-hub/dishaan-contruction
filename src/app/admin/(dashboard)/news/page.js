@@ -11,6 +11,7 @@ import { articleSchema } from '@/lib/validation'
 import slugify from 'slugify'
 import { format } from 'date-fns'
 import RichTextEditor from '@/components/admin/RichTextEditor'
+import MediaPicker from '@/components/admin/MediaPicker'
 
 export default function NewsAdmin() {
   const [articles, setArticles] = useState([])
@@ -53,7 +54,7 @@ export default function NewsAdmin() {
           <h1 className="text-lg font-semibold text-slate-800">News & Articles</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage company news and blog posts</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
           <Plus className="w-4 h-4" /> New Article
         </button>
       </div>
@@ -113,7 +114,7 @@ export default function NewsAdmin() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
           <DialogHeader><DialogTitle>{editing ? 'Edit Article' : 'New Article'}</DialogTitle></DialogHeader>
           <ArticleForm article={editing} onSuccess={() => { setDialogOpen(false); setEditing(null); fetchArticles() }} />
         </DialogContent>
@@ -153,7 +154,7 @@ function ArticleForm({ article, onSuccess }) {
       </div>
       <div>
         <label className="block text-[13px] font-medium text-slate-700 mb-1">Excerpt</label>
-        <textarea {...register('excerpt')} rows={2} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
+        <textarea {...register('excerpt')} rows={3} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
       </div>
       <div>
         <label className="block text-[13px] font-medium text-slate-700 mb-1">Content</label>
@@ -176,11 +177,11 @@ function ArticleForm({ article, onSuccess }) {
         </div>
       </div>
       <div>
-        <label className="block text-[13px] font-medium text-slate-700 mb-1">Cover Image URL</label>
-        <input {...register('coverImage')} className="w-full px-3 py-2 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" />
+        <label className="block text-[13px] font-medium text-slate-700 mb-1">Cover Image</label>
+        <MediaPicker value={watch('coverImage') || ''} onChange={val => setValue('coverImage', val)} label="Cover image" />
       </div>
       <div className="flex justify-end pt-4 border-t border-slate-100">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-50">
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {article ? 'Update' : 'Create'}
         </button>

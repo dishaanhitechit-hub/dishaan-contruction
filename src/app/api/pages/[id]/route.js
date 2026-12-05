@@ -29,7 +29,7 @@ export async function PUT(request, { params }) {
             type: section.type,
             config: typeof section.config === 'string' ? section.config : JSON.stringify(section.config || {}),
             sortOrder: section.sortOrder,
-            isVisible: section.isVisible !== false
+            isEnabled: section.isEnabled !== false
           }
         })
       }

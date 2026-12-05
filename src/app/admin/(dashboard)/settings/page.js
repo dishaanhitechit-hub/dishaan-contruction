@@ -93,7 +93,7 @@ export default function SettingsAdmin() {
           <h1 className="text-lg font-semibold text-slate-800">Website Settings</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Configure your website and company information</p>
         </div>
-        <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
+        <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-50">
           {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
           Save Settings
         </button>

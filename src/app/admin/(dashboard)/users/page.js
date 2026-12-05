@@ -54,7 +54,7 @@ export default function UsersAdmin() {
           <h1 className="text-lg font-semibold text-slate-800">Admin Users</h1>
           <p className="text-[13px] text-slate-500 mt-0.5">Manage admin accounts and roles</p>
         </div>
-        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+        <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
           <Plus className="w-4 h-4" /> Add User
         </button>
       </div>
@@ -119,7 +119,7 @@ export default function UsersAdmin() {
       </div>
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-2xl">
           <DialogHeader><DialogTitle>{editing ? 'Edit User' : 'Create Admin User'}</DialogTitle></DialogHeader>
           <UserForm user={editing} onSuccess={() => { setDialogOpen(false); setEditing(null); fetchUsers() }} />
         </DialogContent>
@@ -173,7 +173,7 @@ function UserForm({ user, onSuccess }) {
         </select>
       </div>
       <div className="flex justify-end pt-4 border-t border-slate-100">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-50">
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {user ? 'Update' : 'Create User'}
         </button>

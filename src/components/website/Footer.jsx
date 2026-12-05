@@ -4,7 +4,8 @@ import Link from 'next/link'
 import { ExternalLink, MapPin, Phone, Mail } from 'lucide-react'
 
 export default function Footer({ settings = {}, footerConfig = null }) {
-  const companyName = settings.company_name || 'Dishaan Infrastructure'
+  const companyName = settings.company_name || 'Dishaan Hi-tech'
+  const companyLogo = settings.company_logo || '/icons/company_logo.png'
   const address = settings.company_address || ''
   const phone = settings.company_phone || ''
   const email = settings.company_email || ''
@@ -28,17 +29,11 @@ export default function Footer({ settings = {}, footerConfig = null }) {
         <div className="py-16 lg:py-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12">
           <div className="lg:col-span-2">
             <div className="flex items-center gap-3 mb-6">
-              <div className="w-10 h-10 flex items-center justify-center text-white font-bold text-lg" style={{
-                backgroundColor: 'var(--color-accent, #ED8B00)',
-                borderRadius: 'var(--radius-base, 2px)'
-              }}>
-                {companyName.charAt(0)}
-              </div>
-              <div>
-                <div className="text-lg font-medium tracking-tight" style={{ fontFamily: 'var(--font-heading)' }}>
-                  {companyName}
-                </div>
-              </div>
+              <img
+                src={companyLogo}
+                alt={companyName}
+                className="h-12 w-auto object-contain rounded-sm"
+              />
             </div>
             <p className="text-white/50 text-sm leading-relaxed mb-8 max-w-sm" style={{ fontFamily: 'var(--font-body)' }}>
               {settings.company_description || 'Building Tomorrow\'s Infrastructure Today'}

@@ -82,7 +82,7 @@ export default function NavigationAdmin() {
           <button onClick={addItem} className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium border border-gray-200 rounded-lg hover:bg-slate-50/50 transition-colors">
             <Plus className="w-4 h-4" /> Add Link
           </button>
-          <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
+          <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-50">
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             Save
           </button>
@@ -124,11 +124,11 @@ export default function NavigationAdmin() {
                   />
                   <div className="flex items-center gap-4">
                     <label className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                      <input type="checkbox" checked={item.isExternal} onChange={e => updateItem(index, 'isExternal', e.target.checked)} className="rounded" />
+                      <input type="checkbox" checked={!!item.isExternal} onChange={e => updateItem(index, 'isExternal', e.target.checked)} className="rounded" />
                       <ExternalLink className="w-3 h-3" /> External
                     </label>
                     <label className="flex items-center gap-1.5 text-[11px] text-slate-500">
-                      <input type="checkbox" checked={item.isVisible} onChange={e => updateItem(index, 'isVisible', e.target.checked)} className="rounded" />
+                      <input type="checkbox" checked={!!item.isVisible} onChange={e => updateItem(index, 'isVisible', e.target.checked)} className="rounded" />
                       Visible
                     </label>
                   </div>

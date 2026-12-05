@@ -10,6 +10,7 @@ import { CSS } from '@dnd-kit/utilities'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import Link from 'next/link'
 import { PAGE_SECTION_TYPES } from '@/config/constants'
+import MediaPicker from '@/components/admin/MediaPicker'
 
 const INDIA_CITIES = [
   'Delhi', 'Mumbai', 'Bangalore', 'Chennai', 'Kolkata', 'Hyderabad', 'Pune',
@@ -127,18 +128,16 @@ function SortableSection({ section, index, onUpdate, onRemove, onToggle }) {
               </div>
               <div>
                 <label className="block text-[11px] font-medium text-slate-500 mb-1">Description</label>
-                <textarea value={configObj.description || ''} onChange={e => updateConfig('description', e.target.value)} rows={2} className="w-full px-2.5 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
+                <textarea value={configObj.description || ''} onChange={e => updateConfig('description', e.target.value)} rows={4} className="w-full px-2.5 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[11px] font-medium text-slate-500 mb-1">Video URL</label>
-                  <input type="text" value={configObj.videoUrl || ''} onChange={e => updateConfig('videoUrl', e.target.value)} className="w-full px-2.5 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" placeholder="/uploads/videos/hero.mp4" />
-                  <p className="text-[10px] text-slate-400 mt-1">Upload via Media, then paste path. Leave empty for default.</p>
+                  <label className="block text-[11px] font-medium text-slate-500 mb-1">Video</label>
+                  <MediaPicker value={configObj.videoUrl || ''} onChange={val => updateConfig('videoUrl', val)} accept="video/*" label="Video" />
                 </div>
                 <div>
                   <label className="block text-[11px] font-medium text-slate-500 mb-1">Poster Image</label>
-                  <input type="text" value={configObj.posterImage || ''} onChange={e => updateConfig('posterImage', e.target.value)} className="w-full px-2.5 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none" placeholder="/uploads/images/hero-poster.jpg" />
-                  <p className="text-[10px] text-slate-400 mt-1">Shown while video loads or on reduced motion.</p>
+                  <MediaPicker value={configObj.posterImage || ''} onChange={val => updateConfig('posterImage', val)} accept="image/*" label="Poster image" />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -180,7 +179,7 @@ function SortableSection({ section, index, onUpdate, onRemove, onToggle }) {
               </div>
               <div>
                 <label className="block text-[11px] font-medium text-slate-500 mb-1">Description</label>
-                <textarea value={configObj.description || ''} onChange={e => updateConfig('description', e.target.value)} rows={2} className="w-full px-2.5 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" placeholder="We operate across India..." />
+                <textarea value={configObj.description || ''} onChange={e => updateConfig('description', e.target.value)} rows={4} className="w-full px-2.5 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" placeholder="We operate across India..." />
               </div>
               <LocationsEditor
                 locations={configObj.locations || []}
@@ -199,7 +198,7 @@ function SortableSection({ section, index, onUpdate, onRemove, onToggle }) {
               </div>
               <div>
                 <label className="block text-[11px] font-medium text-slate-500 mb-1">Content / Description</label>
-                <textarea value={configObj.content || configObj.description || ''} onChange={e => updateConfig('content', e.target.value)} rows={3} className="w-full px-2.5 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
+                <textarea value={configObj.content || configObj.description || ''} onChange={e => updateConfig('content', e.target.value)} rows={5} className="w-full px-2.5 py-1.5 text-[13px] border border-slate-200 rounded focus:border-blue-500 focus:ring-1 focus:ring-blue-500 outline-none resize-none" />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
@@ -328,7 +327,7 @@ export default function PageBuilder() {
           <button onClick={() => setAddDialogOpen(true)} className="inline-flex items-center gap-2 px-3 py-1.5 text-[13px] font-medium border border-slate-200 hover:border-slate-300 transition-colors">
             <Plus className="w-3.5 h-3.5" /> Add Section
           </button>
-          <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 transition-colors">
+          <button onClick={handleSave} disabled={saving} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 disabled:opacity-50 transition-colors">
             {saving ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Save className="w-3.5 h-3.5" />}
             Save Page
           </button>
@@ -362,7 +361,7 @@ export default function PageBuilder() {
       )}
 
       <Dialog open={addDialogOpen} onOpenChange={setAddDialogOpen}>
-        <DialogContent className="max-w-lg">
+        <DialogContent className="max-w-3xl">
           <DialogHeader><DialogTitle>Add Section</DialogTitle></DialogHeader>
           <div className="grid grid-cols-2 gap-2 max-h-80 overflow-y-auto">
             {PAGE_SECTION_TYPES.map(type => (

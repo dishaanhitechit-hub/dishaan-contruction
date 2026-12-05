@@ -58,7 +58,7 @@ export default function CareersAdmin() {
           <p className="text-[13px] text-slate-500 mt-0.5">Manage job positions and applications</p>
         </div>
         {tab === 'positions' && (
-          <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors">
+          <button onClick={() => { setEditing(null); setDialogOpen(true) }} className="inline-flex items-center gap-2 px-3.5 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors">
             <Plus className="w-4 h-4" /> New Position
           </button>
         )}
@@ -164,7 +164,7 @@ export default function CareersAdmin() {
       )}
 
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-5xl max-h-[90vh] overflow-y-auto">
           <DialogHeader><DialogTitle>{editing ? 'Edit Position' : 'New Position'}</DialogTitle></DialogHeader>
           <PositionForm position={editing} onSuccess={() => { setDialogOpen(false); setEditing(null); fetchData() }} />
         </DialogContent>
@@ -259,7 +259,7 @@ function PositionForm({ position, onSuccess }) {
         </div>
       </div>
       <div className="flex justify-end pt-4 border-t border-slate-100">
-        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-blue-600 hover:bg-blue-700 transition-colors disabled:opacity-50">
+        <button type="submit" disabled={isSubmitting} className="inline-flex items-center gap-2 px-4 py-1.5 text-[13px] font-medium text-white bg-slate-800 hover:bg-slate-700 transition-colors disabled:opacity-50">
           {isSubmitting && <Loader2 className="w-4 h-4 animate-spin" />}
           {position ? 'Update' : 'Create'}
         </button>
