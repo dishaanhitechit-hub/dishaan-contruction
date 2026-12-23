@@ -9,6 +9,7 @@
 //       },
 //     },
 //   },
+
 //   images: {
 //     remotePatterns: [
 //       { protocol: 'https', hostname: '**' }
