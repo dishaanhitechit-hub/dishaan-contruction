@@ -51,6 +51,32 @@ export function findJob(list, slug) {
   return list.find(job => job.id === id) || null
 }
 
+/** What the applicant may see of one application, or null when the link is wrong. Throws when the ERP can't answer. */
+export async function getApplication(key) {
+  const res = await erp(`/applications/${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(LIST_TIMEOUT_MS) })
+  if (res.status === 404) return null
+  if (!res.ok) throw new Error(`ERP answered ${res.status}`)
+  return (await res.json()).data
+}
+
+/** Look up a tracking page by application ID and email. Returns { status, message, key }. */
+export async function findApplication(applicationNo, email, ip) {
+  const res = await erp('/applications/find', {
+    method: 'POST',
+    body: JSON.stringify({ application_no: applicationNo, email }),
+    headers: { 'Content-Type': 'application/json', ...(ip ? { 'X-Applicant-Ip': ip } : {}) },
+    signal: AbortSignal.timeout(LIST_TIMEOUT_MS)
+  })
+  const body = await res.json().catch(() => ({}))
+  return { status: res.status, message: body.message, key: body.data?.key }
+}
+
+/** The visitor's address: set by nginx; the last X-Forwarded-For entry is the one nginx added. */
+export function visitorIp(request) {
+  return request.headers.get('x-real-ip')
+    || request.headers.get('x-forwarded-for')?.split(',').pop().trim()
+}
+
 /** Send an application to HRMS. Returns { status, message }. */
 export async function sendApplication(jobId, form, ip) {
   const res = await erp(`/jobs/${jobId}/apply`, {

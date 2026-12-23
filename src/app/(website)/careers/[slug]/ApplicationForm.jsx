@@ -9,6 +9,7 @@ import { Loader2, Upload } from 'lucide-react'
 
 export default function ApplicationForm({ jobId, assessment }) {
   const [submitted, setSubmitted] = useState(false)
+  const [sentTo, setSentTo] = useState('')
   const [file, setFile] = useState(null)
   const [fileError, setFileError] = useState('')
   const [sendError, setSendError] = useState('')
@@ -66,6 +67,7 @@ export default function ApplicationForm({ jobId, assessment }) {
       const res = await fetch('/api/careers', { method: 'POST', body })
       const out = await res.json().catch(() => ({}))
       if (!res.ok) throw new Error(out.error || 'Your application could not be sent. Please try again.')
+      setSentTo(data.email)
       setSubmitted(true)
     } catch (err) {
       const message = err instanceof TypeError ? 'No connection. Check your internet and try again.' : err.message
@@ -83,7 +85,8 @@ export default function ApplicationForm({ jobId, assessment }) {
           </svg>
         </div>
         <h4 className="font-semibold mb-1" style={{ color: 'var(--color-heading-text)' }}>Application Submitted</h4>
-        <p className="text-sm" style={{ color: 'var(--color-muted-text)' }}>We&apos;ll review your application and get back to you. If you had already applied for this job, your first application stays active.</p>
+        <p className="text-sm" style={{ color: 'var(--color-muted-text)' }}>Thank you for applying! We are emailing your application ID and a link to track your application to <b className="break-all">{sentTo}</b>. If you don&apos;t see it in a few minutes, check your spam folder.</p>
+        <p className="text-xs mt-3" style={{ color: 'var(--color-muted-text)' }}>If you had already applied for this job, your first application stays active and its details go to the email used then.</p>
       </div>
     )
   }

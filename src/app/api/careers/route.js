@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import prisma from '@/lib/db'
 import { getSession } from '@/lib/auth/session'
 import { jobApplicationSchema, MAX_CV_BYTES } from '@/lib/validation'
-import { sendApplication } from '@/lib/careers'
+import { sendApplication, visitorIp } from '@/lib/careers'
 
 const TRY_LATER = 'Your application could not be sent just now. Please try again in a few minutes.'
 const MAX_BODY_BYTES = MAX_CV_BYTES + 256 * 1024
@@ -49,12 +49,8 @@ export async function POST(request) {
   out.append('consent', 'yes')
   out.append('file', file, file.name)
 
-  // set by nginx; the last X-Forwarded-For entry is the one nginx added
-  const ip = request.headers.get('x-real-ip')
-    || request.headers.get('x-forwarded-for')?.split(',').pop().trim()
-
   try {
-    const { status, message } = await sendApplication(jobId, out, ip)
+    const { status, message } = await sendApplication(jobId, out, visitorIp(request))
     if (status === 201) return NextResponse.json({ message }, { status: 201 })
     if ([400, 404, 413, 429, 503].includes(status) && message) return fail(message, status)
     console.error('Careers: ERP refused an application with status', status)

@@ -68,6 +68,10 @@ export default async function CareersPage() {
               ))}
             </AnimatedSection>
           )}
+          <p className="text-sm text-center mt-12" style={{ color: 'var(--color-muted-text, #6B7280)' }}>
+            Already applied?{' '}
+            <Link href="/careers/track" className="underline" style={{ color: 'var(--color-accent, #ED8B00)' }}>Track your application</Link>
+          </p>
         </div>
       </section>
     </>
