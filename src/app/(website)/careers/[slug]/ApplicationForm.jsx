@@ -7,7 +7,7 @@ import { toast } from 'sonner'
 import { useState, useRef, useEffect } from 'react'
 import { Loader2, Upload } from 'lucide-react'
 
-export default function ApplicationForm({ jobId }) {
+export default function ApplicationForm({ jobId, assessment }) {
   const [submitted, setSubmitted] = useState(false)
   const [file, setFile] = useState(null)
   const [fileError, setFileError] = useState('')
@@ -16,9 +16,9 @@ export default function ApplicationForm({ jobId }) {
   const doneRef = useRef(null)
   const [trap, setTrap] = useState('')
 
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
+  const { register, handleSubmit, setError, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(jobApplicationSchema),
-    defaultValues: { jobId, name: '', email: '', phone: '', coverLetter: '', consent: false }
+    defaultValues: { jobId, name: '', email: '', phone: '', coverLetter: '', assessmentAnswer: '', consent: false }
   })
 
   // the thank-you note is much shorter than the form, so bring it into view
@@ -46,6 +46,10 @@ export default function ApplicationForm({ jobId }) {
     setSendError('')
     const problem = checkFile(file)
     setFileError(problem)
+    if (assessment === 'required' && !data.assessmentAnswer) {
+      setError('assessmentAnswer', { message: 'Answer the assessment to apply' }, { shouldFocus: true })
+      return
+    }
     if (problem) return
 
     const body = new FormData()
@@ -54,6 +58,7 @@ export default function ApplicationForm({ jobId }) {
     body.append('email', data.email)
     body.append('phone', data.phone)
     body.append('coverLetter', data.coverLetter || '')
+    body.append('assessmentAnswer', data.assessmentAnswer || '')
     body.append('consent', 'yes')
     body.append('company_site', trap)
     body.append('file', file)
@@ -121,6 +126,13 @@ export default function ApplicationForm({ jobId }) {
         <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-heading-text)' }}>Cover Letter (optional)</label>
         <textarea {...register('coverLetter')} rows={4} className="w-full px-3 py-2 text-sm border resize-none" style={{ borderColor: 'var(--color-border)', borderRadius: 'var(--radius-base)' }} />
       </div>
+      {assessment && (
+        <div>
+          <label htmlFor="assessmentAnswer" className="block text-sm font-medium mb-1" style={{ color: 'var(--color-heading-text)' }}>Assessment answer{assessment === 'optional' && ' (optional)'}</label>
+          <textarea id="assessmentAnswer" {...register('assessmentAnswer')} rows={4} placeholder="Type your answer or paste a link to your work" className="w-full px-3 py-2 text-sm border resize-y" style={{ borderColor: errors.assessmentAnswer ? '#ef4444' : 'var(--color-border)', borderRadius: 'var(--radius-base)' }} />
+          {errors.assessmentAnswer && <p className="text-xs text-red-500 mt-1">{errors.assessmentAnswer.message}</p>}
+        </div>
+      )}
       <div>
         <label className="flex items-start gap-2 text-xs cursor-pointer" style={{ color: 'var(--color-muted-text)' }}>
           <input type="checkbox" {...register('consent')} className="mt-0.5" />

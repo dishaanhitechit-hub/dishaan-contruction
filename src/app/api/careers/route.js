@@ -30,6 +30,7 @@ export async function POST(request) {
     email: form.get('email'),
     phone: form.get('phone'),
     coverLetter: form.get('coverLetter') || '',
+    assessmentAnswer: form.get('assessmentAnswer') || '',
     consent: form.get('consent') === 'yes'
   })
   if (!parsed.success) return fail(parsed.error.issues[0].message, 400)
@@ -38,12 +39,13 @@ export async function POST(request) {
   if (!file || typeof file === 'string' || !file.size) return fail('Attach your CV.', 400)
   if (file.size > MAX_CV_BYTES) return fail('Your CV must be 10 MB or smaller.', 413)
 
-  const { jobId, name, email, phone, coverLetter } = parsed.data
+  const { jobId, name, email, phone, coverLetter, assessmentAnswer } = parsed.data
   const out = new FormData()
   out.append('name', name)
   out.append('email', email)
   out.append('phone', phone)
   out.append('cover_letter', coverLetter)
+  out.append('assessment_answer', assessmentAnswer)
   out.append('consent', 'yes')
   out.append('file', file, file.name)
 

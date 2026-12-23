@@ -110,6 +110,7 @@ export const jobApplicationSchema = z.object({
   phone: z.string().trim().max(20, 'Enter a valid phone number').regex(/^[+\d\s().-]+$/, 'Enter a valid phone number')
     .refine(v => { const n = v.replace(/\D/g, '').length; return n >= 10 && n <= 15 }, 'Enter a valid phone number'),
   coverLetter: z.string().trim().max(5000, 'Cover letter is too long (5,000 characters at most)').optional(),
+  assessmentAnswer: z.string().trim().max(5000, 'Answer is too long (5,000 characters at most)').optional(),
   consent: z.literal(true, { error: 'Please agree before you submit' })
 })
 
