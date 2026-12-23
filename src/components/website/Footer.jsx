@@ -81,6 +81,9 @@ export default function Footer({ settings = {}, footerConfig = null }) {
         <div className="border-t border-white/10 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-white/30" style={{ fontFamily: 'var(--font-body)' }}>{copyright}</p>
           <div className="flex items-center gap-6">
+            <Link href="/privacy-policy" className="text-xs text-white/50 hover:text-white transition-colors">
+              Privacy Policy
+            </Link>
             {showAdminFooter && (
               <Link href="/admin/login" className="text-xs text-white/20 hover:text-white/50 transition-colors">
                 Admin Login
