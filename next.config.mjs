@@ -30,6 +30,12 @@
 const nextConfig = {
   cacheComponents: false,
 
+  // middleware.js buffers /api bodies and cuts them at 10 MB by default,
+  // which would damage a 10 MB CV sent with the application form
+  experimental: {
+    proxyClientMaxBodySize: '11mb'
+  },
+
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: '**' }

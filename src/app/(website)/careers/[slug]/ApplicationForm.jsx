@@ -2,73 +2,92 @@
 
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { jobApplicationSchema } from '@/lib/validation'
+import { jobApplicationSchema, MAX_CV_BYTES } from '@/lib/validation'
 import { toast } from 'sonner'
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { Loader2, Upload } from 'lucide-react'
 
-export default function ApplicationForm({ positionId }) {
+export default function ApplicationForm({ jobId }) {
   const [submitted, setSubmitted] = useState(false)
-  const [uploading, setUploading] = useState(false)
-  const [resumeUrl, setResumeUrl] = useState('')
+  const [file, setFile] = useState(null)
+  const [fileError, setFileError] = useState('')
+  const [sendError, setSendError] = useState('')
   const fileRef = useRef(null)
+  const doneRef = useRef(null)
+  const [trap, setTrap] = useState('')
 
-  const { register, handleSubmit, formState: { errors, isSubmitting }, reset } = useForm({
+  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm({
     resolver: zodResolver(jobApplicationSchema),
-    defaultValues: { positionId }
+    defaultValues: { jobId, name: '', email: '', phone: '', coverLetter: '', consent: false }
   })
 
-  async function handleFileUpload(e) {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setUploading(true)
-    try {
-      const formData = new FormData()
-      formData.append('file', file)
-      const res = await fetch('/api/media', { method: 'POST', body: formData })
-      if (!res.ok) throw new Error('Upload failed')
-      const data = await res.json()
-      setResumeUrl(data.url)
-      toast.success('Resume uploaded')
-    } catch {
-      toast.error('Failed to upload resume')
-    }
-    setUploading(false)
+  // the thank-you note is much shorter than the form, so bring it into view
+  useEffect(() => {
+    if (submitted) doneRef.current?.scrollIntoView({ block: 'center' })
+  }, [submitted])
+
+  function checkFile(f) {
+    if (!f) return 'Attach your CV'
+    if (!/\.(pdf|docx)$/i.test(f.name)) return 'Upload your CV as a PDF or DOCX file'
+    if (f.size > MAX_CV_BYTES) return 'Your CV must be 10 MB or smaller'
+    return ''
+  }
+
+  function handleFile(e) {
+    const picked = e.target.files?.[0]
+    e.target.value = ''
+    if (!picked) return
+    const problem = checkFile(picked)
+    setFileError(problem)
+    setFile(problem ? null : picked)
   }
 
   async function onSubmit(data) {
+    setSendError('')
+    const problem = checkFile(file)
+    setFileError(problem)
+    if (problem) return
+
+    const body = new FormData()
+    body.append('jobId', jobId)
+    body.append('name', data.name)
+    body.append('email', data.email)
+    body.append('phone', data.phone)
+    body.append('coverLetter', data.coverLetter || '')
+    body.append('consent', 'yes')
+    body.append('company_site', trap)
+    body.append('file', file)
     try {
-      const res = await fetch('/api/careers', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, resumeUrl })
-      })
-      if (!res.ok) throw new Error('Failed to submit application')
-      toast.success('Application submitted!')
+      const res = await fetch('/api/careers', { method: 'POST', body })
+      const out = await res.json().catch(() => ({}))
+      if (!res.ok) throw new Error(out.error || 'Your application could not be sent. Please try again.')
       setSubmitted(true)
-      reset()
     } catch (err) {
-      toast.error(err.message)
+      const message = err instanceof TypeError ? 'No connection. Check your internet and try again.' : err.message
+      setSendError(message)
+      toast.error(message)
     }
   }
 
   if (submitted) {
     return (
-      <div className="text-center py-8">
+      <div ref={doneRef} role="status" className="text-center py-8">
         <div className="w-12 h-12 mx-auto mb-3 flex items-center justify-center bg-green-100 rounded-full">
           <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         </div>
         <h4 className="font-semibold mb-1" style={{ color: 'var(--color-heading-text)' }}>Application Submitted</h4>
-        <p className="text-sm" style={{ color: 'var(--color-muted-text)' }}>We&apos;ll review your application and get back to you.</p>
+        <p className="text-sm" style={{ color: 'var(--color-muted-text)' }}>We&apos;ll review your application and get back to you. If you had already applied for this job, your first application stays active.</p>
       </div>
     )
   }
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <input type="hidden" {...register('positionId')} />
+      <div aria-hidden="true" className="absolute -left-[9999px]">
+        <label>Company site <input value={trap} onChange={e => setTrap(e.target.value)} name="company_site" tabIndex={-1} autoComplete="off" /></label>
+      </div>
       <div>
         <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-heading-text)' }}>Name</label>
         <input {...register('name')} className="w-full px-3 py-2 text-sm border" style={{ borderColor: errors.name ? '#ef4444' : 'var(--color-border)', borderRadius: 'var(--radius-base)' }} />
@@ -81,26 +100,35 @@ export default function ApplicationForm({ positionId }) {
       </div>
       <div>
         <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-heading-text)' }}>Phone</label>
-        <input {...register('phone')} className="w-full px-3 py-2 text-sm border" style={{ borderColor: 'var(--color-border)', borderRadius: 'var(--radius-base)' }} />
+        <input {...register('phone')} type="tel" className="w-full px-3 py-2 text-sm border" style={{ borderColor: errors.phone ? '#ef4444' : 'var(--color-border)', borderRadius: 'var(--radius-base)' }} />
+        {errors.phone && <p className="text-xs text-red-500 mt-1">{errors.phone.message}</p>}
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-heading-text)' }}>Resume</label>
-        <input type="file" ref={fileRef} onChange={handleFileUpload} accept=".pdf,.doc,.docx" className="hidden" />
+        <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-heading-text)' }}>CV (PDF or DOCX, up to 10 MB)</label>
+        <input type="file" ref={fileRef} onChange={handleFile} accept=".pdf,.docx" aria-label="CV" className="hidden" />
         <button
           type="button"
           onClick={() => fileRef.current?.click()}
-          disabled={uploading}
           className="w-full px-3 py-2 text-sm border flex items-center gap-2 justify-center"
-          style={{ borderColor: 'var(--color-border)', borderRadius: 'var(--radius-base)', color: 'var(--color-muted-text)' }}
+          style={{ borderColor: fileError ? '#ef4444' : 'var(--color-border)', borderRadius: 'var(--radius-base)', color: 'var(--color-muted-text)' }}
         >
-          {uploading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
-          {resumeUrl ? 'Resume uploaded' : 'Upload resume'}
+          <Upload className="w-4 h-4 shrink-0" />
+          <span className="truncate">{file ? file.name : 'Choose file'}</span>
         </button>
+        {fileError && <p className="text-xs text-red-500 mt-1">{fileError}</p>}
       </div>
       <div>
-        <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-heading-text)' }}>Cover Letter</label>
+        <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-heading-text)' }}>Cover Letter (optional)</label>
         <textarea {...register('coverLetter')} rows={4} className="w-full px-3 py-2 text-sm border resize-none" style={{ borderColor: 'var(--color-border)', borderRadius: 'var(--radius-base)' }} />
       </div>
+      <div>
+        <label className="flex items-start gap-2 text-xs cursor-pointer" style={{ color: 'var(--color-muted-text)' }}>
+          <input type="checkbox" {...register('consent')} className="mt-0.5" />
+          I agree that Dishaan Hi-tech may store and use these details and my CV for recruitment.
+        </label>
+        {errors.consent && <p className="text-xs text-red-500 mt-1">{errors.consent.message}</p>}
+      </div>
+      {sendError && <p role="alert" className="text-sm text-red-500">{sendError}</p>}
       <button
         type="submit"
         disabled={isSubmitting}

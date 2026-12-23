@@ -1,8 +1,11 @@
-import prisma from '@/lib/db'
+import { getJobs } from '@/lib/careers'
 import Link from 'next/link'
 import { MapPin, Clock, Briefcase, ArrowRight } from 'lucide-react'
 import PageHero from '@/components/website/PageHero'
 import AnimatedSection, { AnimatedItem } from '@/components/website/AnimatedSection'
+
+// vacancies change in HRMS at any time; getJobs() keeps the ERP from being asked on every visit
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'Careers | Dishaan Hi-tech (India) Pvt. Ltd.',
@@ -10,10 +13,8 @@ export const metadata = {
 }
 
 export default async function CareersPage() {
-  const positions = await prisma.jobPosition.findMany({
-    where: { status: 'published' },
-    orderBy: { createdAt: 'desc' }
-  })
+  const jobs = await getJobs()
+  const positions = jobs || []
 
   return (
     <>
@@ -28,10 +29,10 @@ export default async function CareersPage() {
             <AnimatedSection variant="fadeUp" className="text-center py-20">
               <Briefcase className="w-12 h-12 mx-auto mb-4" style={{ color: 'var(--color-muted-text, #6B7280)' }} />
               <h2 className="text-xl font-medium mb-2" style={{ color: 'var(--color-heading-text, #212529)', fontFamily: 'var(--font-heading)' }}>
-                No open positions at the moment
+                {jobs ? 'No open positions at the moment' : 'Openings can\'t be shown right now'}
               </h2>
               <p className="text-sm" style={{ color: 'var(--color-muted-text, #6B7280)' }}>
-                Check back later or send your resume to our HR department.
+                {jobs ? 'Check back later or send your resume to our HR department.' : 'Please check again in a few minutes.'}
               </p>
             </AnimatedSection>
           ) : (
@@ -53,7 +54,8 @@ export default async function CareersPage() {
                       <div className="flex flex-wrap gap-4 text-sm" style={{ color: 'var(--color-muted-text, #6B7280)' }}>
                         {pos.department && <span className="flex items-center gap-1.5"><Briefcase className="w-3.5 h-3.5" />{pos.department}</span>}
                         {pos.location && <span className="flex items-center gap-1.5"><MapPin className="w-3.5 h-3.5" />{pos.location}</span>}
-                        <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />{pos.type}</span>
+                        {pos.type && <span className="flex items-center gap-1.5"><Clock className="w-3.5 h-3.5" />{pos.type}</span>}
+                        {pos.experience && <span>{pos.experience}</span>}
                       </div>
                     </div>
                     <div className="mt-4 md:mt-0">

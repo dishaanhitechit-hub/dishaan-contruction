@@ -80,21 +80,6 @@ export const teamMemberSchema = z.object({
   status: z.enum(['published', 'draft']).default('published')
 })
 
-export const jobPositionSchema = z.object({
-  title: z.string().min(1, 'Title required'),
-  slug: z.string().min(1, 'Slug required'),
-  department: z.string().optional().nullable(),
-  location: z.string().optional().nullable(),
-  type: z.string().default('full-time'),
-  experience: z.string().optional().nullable(),
-  description: z.string().optional().nullable(),
-  requirements: z.string().optional().nullable(),
-  benefits: z.string().optional().nullable(),
-  salary: z.string().optional().nullable(),
-  status: z.enum(['draft', 'published', 'unpublished']).default('draft'),
-  closingDate: z.string().optional().nullable()
-})
-
 export const articleSchema = z.object({
   title: z.string().min(1, 'Title required'),
   slug: z.string().min(1, 'Slug required'),
@@ -115,12 +100,17 @@ export const enquirySchema = z.object({
   message: z.string().min(1, 'Message required')
 })
 
+export const MAX_CV_BYTES = 10 * 1024 * 1024
+
 export const jobApplicationSchema = z.object({
-  positionId: z.string().min(1),
-  name: z.string().min(1, 'Name required'),
-  email: z.string().email('Valid email required'),
-  phone: z.string().optional().nullable(),
-  coverLetter: z.string().optional().nullable()
+  jobId: z.coerce.number().int().positive(),
+  name: z.string().trim().min(1, 'Enter your full name').max(150, 'Name is too long')
+    .regex(/^[^<>/\\@]*$/, 'Enter your full name'),
+  email: z.string().trim().max(120, 'Email is too long').email('Enter a valid email address'),
+  phone: z.string().trim().max(20, 'Enter a valid phone number').regex(/^[+\d\s().-]+$/, 'Enter a valid phone number')
+    .refine(v => { const n = v.replace(/\D/g, '').length; return n >= 10 && n <= 15 }, 'Enter a valid phone number'),
+  coverLetter: z.string().trim().max(5000, 'Cover letter is too long (5,000 characters at most)').optional(),
+  consent: z.literal(true, { error: 'Please agree before you submit' })
 })
 
 export const adminUserSchema = z.object({

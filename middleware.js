@@ -7,7 +7,6 @@ const PUBLIC_API_PREFIXES = [
   '/api/auth/',
   '/api/enquiries',
   '/api/careers',
-  '/api/media',
   '/api/uploads/',
 ]
 
