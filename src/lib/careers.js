@@ -1,15 +1,11 @@
 import 'server-only'
 
-// Vacancies come from HRMS (the ERP). The last list that loaded is kept in memory:
-// it is reused for a minute, and shown when the ERP can't be reached.
+// Vacancies, and circulars HR posts as news, come from HRMS (the ERP). The last list that
+// loaded is kept in memory: it is reused for a minute, and shown when the ERP can't be reached.
 const FRESH_MS = 60 * 1000
 const RETRY_MS = 15 * 1000
 const LIST_TIMEOUT_MS = 6 * 1000
 const APPLY_TIMEOUT_MS = 60 * 1000
-
-let jobs = null
-let nextLoadAt = 0
-let loading = null
 
 function erp(path, options = {}) {
   const base = (process.env.ERP_API_URL || '').replace(/\/+$/, '')
@@ -22,28 +18,42 @@ function erp(path, options = {}) {
   })
 }
 
-async function load() {
-  try {
-    const res = await erp('/jobs', { signal: AbortSignal.timeout(LIST_TIMEOUT_MS) })
-    if (!res.ok) throw new Error(`ERP answered ${res.status}`)
-    const body = await res.json()
-    if (!Array.isArray(body.data)) throw new Error('ERP sent an unexpected answer')
-    jobs = body.data
-    nextLoadAt = Date.now() + FRESH_MS
-  } catch (error) {
-    console.error('Careers: vacancies could not be loaded:', error.message)
-    nextLoadAt = Date.now() + RETRY_MS
+/** A list from the ERP: null until it has loaded once. maxAge asks for a newer copy than usual. */
+function cachedList(path, what) {
+  let rows = null
+  let nextLoadAt = 0
+  let triedAt = 0
+  let loading = null
+
+  async function load() {
+    triedAt = Date.now()
+    try {
+      const res = await erp(path, { signal: AbortSignal.timeout(LIST_TIMEOUT_MS) })
+      if (!res.ok) throw new Error(`ERP answered ${res.status}`)
+      const body = await res.json()
+      if (!Array.isArray(body.data)) throw new Error('ERP sent an unexpected answer')
+      rows = body.data
+      nextLoadAt = Date.now() + FRESH_MS
+    } catch (error) {
+      console.error(`HRMS: ${what} could not be loaded:`, error.message)
+      nextLoadAt = Date.now() + RETRY_MS
+    }
+  }
+
+  return async ({ maxAge = Infinity } = {}) => {
+    if (Date.now() >= nextLoadAt || Date.now() - triedAt > maxAge) {
+      loading ??= load().finally(() => { loading = null })
+      await loading
+    }
+    return rows
   }
 }
 
 /** Open vacancies, or null when they have never loaded. */
-export async function getJobs() {
-  if (Date.now() >= nextLoadAt) {
-    loading ??= load().finally(() => { loading = null })
-    await loading
-  }
-  return jobs
-}
+export const getJobs = cachedList('/jobs', 'vacancies')
+
+/** Circulars and notices HR posted on the website, newest first; null when they have never loaded. */
+export const getHrNews = cachedList('/news', 'news')
 
 /** One vacancy by its page address; the number at the end is what counts. */
 export function findJob(list, slug) {

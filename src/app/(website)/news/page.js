@@ -1,9 +1,13 @@
 import prisma from '@/lib/db'
+import { getHrNews } from '@/lib/careers'
 import Link from 'next/link'
 import { format } from 'date-fns'
 import { ArrowRight } from 'lucide-react'
 import PageHero from '@/components/website/PageHero'
 import AnimatedSection, { AnimatedItem } from '@/components/website/AnimatedSection'
+
+// HR posts circulars from HRMS at any time
+export const dynamic = 'force-dynamic'
 
 export const metadata = {
   title: 'News & Insights | Dishaan Hi-tech (India) Pvt. Ltd.',
@@ -11,11 +15,15 @@ export const metadata = {
 }
 
 export default async function NewsPage() {
-  const articles = await prisma.article.findMany({
+  const [own, fromHr] = await Promise.all([prisma.article.findMany({
     where: { status: 'published' },
     orderBy: { publishedAt: 'desc' },
     include: { author: { select: { name: true } } }
-  })
+  }), getHrNews()])
+  const articles = [
+    ...own,
+    ...(fromHr || []).map(n => ({ id: `hr-${n.id}`, slug: n.slug, title: n.title, excerpt: n.excerpt, category: n.category, coverImage: n.image, publishedAt: n.published_at }))
+  ].sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0))
 
   return (
     <>
